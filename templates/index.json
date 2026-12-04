@@ -363,7 +363,6 @@
           "type": "_content-without-appearance",
           "static": true,
           "settings": {
-            "content_direction": "column",
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 16
@@ -487,7 +486,6 @@
           "settings": {
             "width": "custom",
             "custom_width": 60,
-            "width_mobile": "fill",
             "integrated_button": true,
             "style_class": "button-custom",
             "custom_button_background": "#FFA41C",
