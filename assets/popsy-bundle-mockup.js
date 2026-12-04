@@ -48,7 +48,7 @@ class PopsyBundleMockup extends HTMLElement {
     const priceText = card.dataset.priceText || '';
     const compareText = card.dataset.compareText || '';
 
-    // 1. Sync variant ID and quantity to Shopify product form
+    // 1. Sync variant ID and quantity to Shopify product form & sticky bar
     const form = section.querySelector('product-form-component form[data-type="add-to-cart-form"]');
     if (form) {
       const variantInput = form.querySelector('input[name="id"]');
@@ -59,6 +59,11 @@ class PopsyBundleMockup extends HTMLElement {
       if (qtyInput instanceof HTMLInputElement) {
         qtyInput.value = variantId ? '1' : quantity;
       }
+    }
+
+    const stickyBar = section.querySelector('sticky-add-to-cart');
+    if (stickyBar instanceof HTMLElement && variantId) {
+      stickyBar.dataset.currentVariantId = variantId;
     }
 
     // 2. Sync main product price & sticky bar price
