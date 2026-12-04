@@ -105,10 +105,10 @@
     "variant_button_width": "equal-width-buttons",
     "content_for_index": [],
     "color_palette": {
-      "background": "#ffffff",
-      "foreground": "#000000",
-      "color1": "#333333",
-      "color2": "#DFDFDF"
+      "background": "#FAF8FF",
+      "foreground": "#1E0B3D",
+      "color1": "#4C3A6E",
+      "color2": "#E9D5FF"
     }
   },
   "presets": {

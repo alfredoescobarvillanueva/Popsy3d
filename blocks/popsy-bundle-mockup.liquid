@@ -1,5 +1,6 @@
 {% doc %}
-  Visual-only 3-pack bundle selector mockup that highlights the selected pack and switches the main product photo.
+  3-pack bundle selector that syncs with Shopify product variants (for native cart pricing without external apps),
+  falls back to customizable mockup text when only one variant exists, and swaps the main product photo on selection.
 {% enddoc %}
 
 <script
@@ -8,7 +9,14 @@
   fetchpriority="low"
 ></script>
 
-{% assign block_settings = block.settings %}
+{% liquid
+  assign block_settings = block.settings
+  assign product = closest.product
+  assign use_real_variants = false
+  if product != blank and product.variants.size > 1
+    assign use_real_variants = true
+  endif
+%}
 
 <popsy-bundle-mockup
   class="popsy-bundle"
@@ -45,6 +53,30 @@
         assign pack_savings = block_settings[savings_key]
         assign pack_image = block_settings[image_key]
         assign pack_slide = block_settings[slide_key]
+        assign variant_id = ''
+
+        if use_real_variants
+          assign variant_index = i | minus: 1
+          assign matched_variant = product.variants[variant_index]
+          if matched_variant != blank
+            assign variant_id = matched_variant.id
+            if matched_variant.title != 'Default Title'
+              assign pack_title = matched_variant.title
+            endif
+            assign pack_price = matched_variant.price | money
+            if matched_variant.compare_at_price > matched_variant.price
+              assign pack_compare = matched_variant.compare_at_price | money
+              assign diff_amount = matched_variant.compare_at_price | minus: matched_variant.price | money
+              assign pack_savings = 'Ahorra ' | append: diff_amount
+            else
+              assign pack_compare = ''
+            endif
+            if pack_image == blank and matched_variant.featured_image != blank
+              assign pack_image = matched_variant.featured_image
+            endif
+          endif
+        endif
+
         assign is_default = false
         assign default_pack_num = block_settings.default_pack | plus: 0
         if default_pack_num == i
@@ -69,6 +101,7 @@
               type="radio"
               name="popsy_bundle_{{ block.id }}"
               value="{{ i }}"
+              data-variant-id="{{ variant_id }}"
               class="popsy-bundle__radio"
               {% if is_default %}checked{% endif %}
             >
@@ -104,7 +137,7 @@
   }
 
   .popsy-bundle__heading {
-    margin: 0 0 0.625rem;
+    margin: 0 0 0.75rem;
     font-size: 0.9375rem;
     font-weight: 700;
   }
@@ -112,7 +145,7 @@
   .popsy-bundle__list {
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
+    gap: 0.75rem;
   }
 
   .popsy-bundle__card {
@@ -121,24 +154,27 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding: 0.875rem 1rem;
-    border-radius: 0.875rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: 1rem;
     border: 1.5px solid rgb(var(--color-foreground-rgb) / var(--opacity-15));
-    background-color: var(--color-background);
+    background-color: #ffffff;
+    color: #1e0b3d;
     cursor: pointer;
+    box-shadow: 0 2px 10px rgb(30 11 61 / 0.04);
     transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   }
 
   .popsy-bundle__card.is-selected {
     border-color: var(--popsy-bundle-accent, #7c3aed);
-    box-shadow: 0 0 0 3px rgb(124 58 237 / 0.12);
+    background-color: #f6f1ff;
+    box-shadow: 0 0 0 3px rgb(124 58 237 / 0.14);
   }
 
   .popsy-bundle__badge {
     position: absolute;
     top: -0.625rem;
     right: 0.875rem;
-    padding: 0.15rem 0.6rem;
+    padding: 0.15rem 0.65rem;
     border-radius: 999px;
     background-color: var(--popsy-bundle-badge, #7c3aed);
     color: #ffffff;
@@ -179,7 +215,7 @@
   .popsy-bundle__subtitle {
     font-size: 0.8125rem;
     line-height: 1.3;
-    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+    color: #4c3a6e;
   }
 
   .popsy-bundle__right {
@@ -199,7 +235,7 @@
 
   .popsy-bundle__compare {
     font-size: 0.75rem;
-    color: rgb(var(--color-foreground-rgb) / var(--opacity-55));
+    color: #7c6f96;
   }
 
   .popsy-bundle__savings {
@@ -263,13 +299,13 @@
       "type": "text",
       "id": "pack_1_title",
       "label": "t:settings.heading",
-      "default": "1 Pack"
+      "default": "Pack 6 Rotuladores 3D"
     },
     {
       "type": "text",
       "id": "pack_1_subtitle",
       "label": "t:settings.popsy_subheading",
-      "default": "12 rotuladores 3D"
+      "default": "Ideal para empezar a crear"
     },
     {
       "type": "text",
@@ -322,7 +358,7 @@
       "type": "text",
       "id": "pack_2_title",
       "label": "t:settings.heading",
-      "default": "2 Packs"
+      "default": "Pack 12 Rotuladores 3D"
     },
     {
       "type": "text",
@@ -382,7 +418,7 @@
       "type": "text",
       "id": "pack_3_title",
       "label": "t:settings.heading",
-      "default": "3 Packs"
+      "default": "Pack 24 Rotuladores 3D"
     },
     {
       "type": "text",

@@ -1,6 +1,7 @@
 /**
- * Visual-only 3-pack bundle selector for Popsy-3D.
- * Highlights the active pack card and swaps the main product gallery photo on selection.
+ * 3-pack bundle selector for Popsy-3D.
+ * Highlights the active pack card, swaps the main product gallery photo,
+ * and syncs the selected variant ID with Shopify's native product form when variants exist.
  */
 class PopsyBundleMockup extends HTMLElement {
   #abortController = null;
@@ -8,6 +9,11 @@ class PopsyBundleMockup extends HTMLElement {
   connectedCallback() {
     this.#abortController = new AbortController();
     const { signal } = this.#abortController;
+
+    const checked = this.querySelector('input[type="radio"]:checked');
+    if (checked instanceof HTMLInputElement) {
+      this.#syncVariantToForm(checked.dataset.variantId);
+    }
 
     this.addEventListener(
       'change',
@@ -31,6 +37,8 @@ class PopsyBundleMockup extends HTMLElement {
       card.classList.toggle('is-selected', card.contains(input));
     }
 
+    this.#syncVariantToForm(input.dataset.variantId);
+
     const card = input.closest('.popsy-bundle__card');
     if (!card) return;
 
@@ -42,7 +50,6 @@ class PopsyBundleMockup extends HTMLElement {
     if (!gallery) return;
 
     if (imageSrc) {
-      // Find the currently visible or first product image inside the gallery
       const activeSlide =
         gallery.querySelector('slideshow-slide[aria-hidden="false"] img') ||
         gallery.querySelector('.product-media-container img') ||
@@ -55,13 +62,21 @@ class PopsyBundleMockup extends HTMLElement {
       return;
     }
 
-    // Fallback: click the matching thumbnail if no custom image_picker was set on the pack
     if (!Number.isNaN(slideIndex) && slideIndex >= 1) {
       const thumbs = gallery.querySelectorAll('.slideshow-controls__thumbnail, [ref="thumbnails[]"]');
       const targetThumb = thumbs[slideIndex - 1];
       if (targetThumb instanceof HTMLElement) {
         targetThumb.click();
       }
+    }
+  }
+
+  #syncVariantToForm(variantId) {
+    if (!variantId) return;
+    const section = this.closest('.shopify-section') || document;
+    const variantInput = section.querySelector('product-form-component input[name="id"]');
+    if (variantInput instanceof HTMLInputElement) {
+      variantInput.value = variantId;
     }
   }
 }
