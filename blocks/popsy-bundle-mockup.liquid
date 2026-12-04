@@ -88,6 +88,8 @@
         <label
           class="popsy-bundle__card{% if is_default %} is-selected{% endif %}"
           data-slide-index="{{ pack_slide }}"
+          data-price-text="{{ pack_price | escape }}"
+          data-compare-text="{{ pack_compare | escape }}"
           {% if pack_image != blank %}
             data-image-src="{{ pack_image | image_url: width: 1200 }}"
           {% endif %}
@@ -102,6 +104,7 @@
               name="popsy_bundle_{{ block.id }}"
               value="{{ i }}"
               data-variant-id="{{ variant_id }}"
+              data-quantity="{{ i }}"
               class="popsy-bundle__radio"
               {% if is_default %}checked{% endif %}
             >

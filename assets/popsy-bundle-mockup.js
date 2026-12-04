@@ -1,7 +1,9 @@
 /**
- * 3-pack bundle selector for Popsy-3D.
- * Highlights the active pack card, swaps the main product gallery photo,
- * and syncs the selected variant ID with Shopify's native product form when variants exist.
+ * Reusable 3-pack bundle selector for Popsy-3D.
+ * - Highlights the active pack card
+ * - Syncs variant ID or quantity with Shopify's native product form
+ * - Updates the main product price, sticky bar price, and CTA button label
+ * - Swaps the main product gallery photo on selection
  */
 class PopsyBundleMockup extends HTMLElement {
   #abortController = null;
@@ -12,7 +14,7 @@ class PopsyBundleMockup extends HTMLElement {
 
     const checked = this.querySelector('input[type="radio"]:checked');
     if (checked instanceof HTMLInputElement) {
-      this.#syncVariantToForm(checked.dataset.variantId);
+      this.#syncAll(checked, false);
     }
 
     this.addEventListener(
@@ -20,7 +22,7 @@ class PopsyBundleMockup extends HTMLElement {
       (event) => {
         const input = event.target;
         if (!(input instanceof HTMLInputElement) || input.type !== 'radio') return;
-        this.#onPackSelected(input);
+        this.#syncAll(input, true);
       },
       { signal }
     );
@@ -31,21 +33,61 @@ class PopsyBundleMockup extends HTMLElement {
     this.#abortController = null;
   }
 
-  #onPackSelected(input) {
+  #syncAll(input, swapPhoto) {
     const cards = this.querySelectorAll('.popsy-bundle__card');
     for (const card of cards) {
       card.classList.toggle('is-selected', card.contains(input));
     }
 
-    this.#syncVariantToForm(input.dataset.variantId);
-
     const card = input.closest('.popsy-bundle__card');
     if (!card) return;
 
+    const section = this.closest('.shopify-section') || document;
+    const variantId = input.dataset.variantId;
+    const quantity = input.dataset.quantity || '1';
+    const priceText = card.dataset.priceText || '';
+    const compareText = card.dataset.compareText || '';
+
+    // 1. Sync variant ID and quantity to Shopify product form
+    const form = section.querySelector('product-form-component form[data-type="add-to-cart-form"]');
+    if (form) {
+      const variantInput = form.querySelector('input[name="id"]');
+      if (variantInput instanceof HTMLInputElement && variantId) {
+        variantInput.value = variantId;
+      }
+      const qtyInput = form.querySelector('input[name="quantity"]');
+      if (qtyInput instanceof HTMLInputElement) {
+        qtyInput.value = variantId ? '1' : quantity;
+      }
+    }
+
+    // 2. Sync main product price & sticky bar price
+    if (priceText) {
+      const priceEls = section.querySelectorAll('product-price .price, .sticky-add-to-cart__price .price');
+      for (const el of priceEls) {
+        el.textContent = priceText;
+      }
+
+      const compareEls = section.querySelectorAll('product-price .compare-at-price, .sticky-add-to-cart__price .compare-at-price');
+      for (const el of compareEls) {
+        el.textContent = compareText;
+        el.style.display = compareText ? '' : 'none';
+      }
+
+      // 3. Sync CTA button label with active pack price
+      const addToCartTextEl = section.querySelector('product-form-component .add-to-cart-text__content');
+      if (addToCartTextEl) {
+        const baseLabel = addToCartTextEl.dataset.baseLabel || addToCartTextEl.textContent.split('·')[0].trim();
+        addToCartTextEl.dataset.baseLabel = baseLabel;
+        addToCartTextEl.textContent = `${baseLabel} · ${priceText}`;
+      }
+    }
+
+    if (!swapPhoto) return;
+
+    // 4. Swap product gallery photo
     const imageSrc = card.dataset.imageSrc;
     const slideIndex = Number.parseInt(card.dataset.slideIndex || '1', 10);
-
-    const section = this.closest('.shopify-section') || document;
     const gallery = section.querySelector('media-gallery, [data-testid="product-information-media-gallery"]');
     if (!gallery) return;
 
@@ -68,15 +110,6 @@ class PopsyBundleMockup extends HTMLElement {
       if (targetThumb instanceof HTMLElement) {
         targetThumb.click();
       }
-    }
-  }
-
-  #syncVariantToForm(variantId) {
-    if (!variantId) return;
-    const section = this.closest('.shopify-section') || document;
-    const variantInput = section.querySelector('product-form-component input[name="id"]');
-    if (variantInput instanceof HTMLInputElement) {
-      variantInput.value = variantId;
     }
   }
 }

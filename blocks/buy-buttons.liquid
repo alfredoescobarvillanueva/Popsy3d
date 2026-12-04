@@ -112,6 +112,8 @@
 
           {%- if block_settings.show_quantity_selector -%}
             {% content_for 'block', type: 'quantity', id: 'quantity' %}
+          {%- else -%}
+            <input type="hidden" name="quantity" value="{{ variant.quantity_rule.min | default: 1 }}">
           {%- endif -%}
 
           {%- if has_quantity_rules -%}

@@ -604,9 +604,9 @@
         "limit_details_width": false,
         "gap": 40,
         "enable_sticky_add_to_cart": true,
-        "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 16,
-        "padding-block-end": 32
+        "background_color": "#F5F0FF",
+        "padding-block-start": 24,
+        "padding-block-end": 40
       }
     },
     "popsy_ugc": {
