@@ -463,7 +463,7 @@
                 "row_included": {
                   "type": "_accordion-row",
                   "settings": {
-                    "heading": "¿Qué incluye el paquete?",
+                    "heading": "Envío gratuito",
                     "open_by_default": true,
                     "icon": "none",
                     "width": 20
@@ -472,7 +472,7 @@
                     "text_included": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Incluye el set completo de rotuladores 3D en caja de regalo. <em>Nota: el secador de pelo y el papel no están incluidos.</em></p>",
+                        "text": "<p>Todos los pedidos se envían de forma gratuita y asegurada. Preparamos cada pedido cuidadosamente en un plazo de 1 a 3 días laborables para que todo quede embalado de forma segura y listo para su envío.</p><p>Una vez enviado, el plazo de entrega suele ser de 5 a 8 días laborables. Recibirás el número de seguimiento por correo electrónico.<br/><br/><br/><br/><br/><br/><br/><br/></p>",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
