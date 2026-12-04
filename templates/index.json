@@ -1,79 +1,5 @@
 {
   "sections": {
-    "popsy_countdown": {
-      "type": "popsy-countdown-bar",
-      "settings": {
-        "badge_text": "Oferta flash",
-        "heading": "Descuento especial termina hoy en:",
-        "mode": "evergreen",
-        "end_date": "2026-12-31T23:59:59",
-        "cta_label": "Comprar ahora",
-        "cta_link": "shopify://collections/all",
-        "background_color": "#2E1065",
-        "text_color": "#FFFFFF",
-        "accent_color": "#FFA41C",
-        "padding-block-start": 10,
-        "padding-block-end": 10
-      }
-    },
-    "popsy_marquee": {
-      "type": "marquee",
-      "blocks": {
-        "text_1": {
-          "type": "text",
-          "settings": {
-            "text": "<p>✦ Envío rastreado a todo el país</p>",
-            "width": "fit-content",
-            "type_preset": "paragraph",
-            "font": "var(--font-subheading--family)",
-            "font_size": "0.875rem",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          }
-        },
-        "text_2": {
-          "type": "text",
-          "settings": {
-            "text": "<p>✦ Efecto 3D real al aplicar calor</p>",
-            "width": "fit-content",
-            "type_preset": "paragraph",
-            "font": "var(--font-subheading--family)",
-            "font_size": "0.875rem",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          }
-        },
-        "text_3": {
-          "type": "text",
-          "settings": {
-            "text": "<p>✦ Garantía de satisfacción 30 días</p>",
-            "width": "fit-content",
-            "type_preset": "paragraph",
-            "font": "var(--font-subheading--family)",
-            "font_size": "0.875rem",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          }
-        }
-      },
-      "block_order": [
-        "text_1",
-        "text_2",
-        "text_3"
-      ],
-      "settings": {
-        "movement_direction": "normal",
-        "gap_between_elements": 32,
-        "padding-block-start": 10,
-        "padding-block-end": 10
-      }
-    },
     "hero_jVaWmY": {
       "type": "hero",
       "blocks": {
@@ -81,7 +7,7 @@
           "type": "text",
           "name": "t:names.heading",
           "settings": {
-            "text": "<h1>Dibuja en 2D. Aplica calor. ¡Magia en 3D!</h1>",
+            "text": "<h1>Arte que cobra vida en 3D</h1>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -106,7 +32,7 @@
         "text_sub_popsy": {
           "type": "text",
           "settings": {
-            "text": "<p>Descubre los rotuladores Popsy-3D que cobran relieve en segundos con un secador de pelo.</p>",
+            "text": "<p>Dibuja sobre papel, aplica calor suave y transforma cada trazo en una textura esponjosa que sorprende a toda la familia.</p>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",
@@ -121,7 +47,7 @@
           "type": "button",
           "name": "t:names.button",
           "settings": {
-            "label": "Ver packs y ofertas",
+            "label": "Explorar catálogo",
             "link": "shopify://collections/all",
             "open_in_new_tab": false,
             "style_class": "button-custom",
@@ -170,8 +96,58 @@
         "gradient_direction": "to top",
         "blurred_reflection": false,
         "reflection_opacity": 75,
-        "padding-block-start": 80,
+        "padding-block-start": 88,
         "padding-block-end": 64
+      }
+    },
+    "popsy_pillars": {
+      "type": "popsy-pillars",
+      "blocks": {
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "icon": "sparkles",
+            "title": "Efecto 3D real",
+            "subtitle": "Relieve suave en segundos"
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "icon": "check",
+            "title": "Seguro y no tóxico",
+            "subtitle": "Pensado para toda la familia"
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "icon": "truck",
+            "title": "Envío rastreado",
+            "subtitle": "Seguimiento en cada pedido"
+          }
+        },
+        "pillar_4": {
+          "type": "pillar",
+          "settings": {
+            "icon": "shield",
+            "title": "Garantía 30 días",
+            "subtitle": "Compra con total confianza"
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3",
+        "pillar_4"
+      ],
+      "settings": {
+        "section_width": "page-width",
+        "background_color": "#FAF7FF",
+        "accent_color": "#7C3AED",
+        "padding-block-start": 24,
+        "padding-block-end": 24
       }
     },
     "product_list_fa6P9H": {
@@ -210,7 +186,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h2>Nuestros productos Popsy-3D</h2>",
+                "text": "<h2>Favoritos de Popsy-3D</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -313,44 +289,156 @@
         "padding-block-end": 48
       }
     },
-    "popsy_steps": {
-      "type": "popsy-steps",
+    "popsy_before_after": {
+      "type": "section",
       "blocks": {
-        "step_1": {
-          "type": "step",
+        "ba_heading": {
+          "type": "text",
           "settings": {
-            "title": "1. Dibuja tu diseño",
-            "description": "Usa los colores sobre papel, cartulina o tarjetas como un marcador normal."
+            "text": "<h2>De trazo plano a relieve 3D</h2>",
+            "width": "100%",
+            "alignment": "center",
+            "type_preset": "h2",
+            "padding-block-end": 4
           }
         },
-        "step_2": {
-          "type": "step",
+        "ba_sub": {
+          "type": "text",
           "settings": {
-            "title": "2. Aplica calor suave",
-            "description": "Pasa un secador de pelo durante unos segundos a distancia segura."
+            "text": "<p>Desliza para comparar el dibujo antes y después de aplicar calor.</p>",
+            "width": "100%",
+            "alignment": "center",
+            "type_preset": "paragraph",
+            "padding-block-end": 16
           }
         },
-        "step_3": {
-          "type": "step",
+        "ba_slider": {
+          "type": "comparison-slider",
           "settings": {
-            "title": "3. ¡Sorpréndete con el 3D!",
-            "description": "La tinta se expande al instante creando una textura suave y en relieve."
+            "slider_style": "horizontal",
+            "image_ratio": "landscape",
+            "show_text": true,
+            "before_text": "Antes (2D)",
+            "after_text": "Después (3D)",
+            "text_corner_radius": 999,
+            "border_radius": 16
           }
         }
       },
       "block_order": [
-        "step_1",
-        "step_2",
-        "step_3"
+        "ba_heading",
+        "ba_sub",
+        "ba_slider"
       ],
       "settings": {
-        "eyebrow": "Fácil y mágico",
-        "heading": "Crea arte en 3D en 3 simples pasos",
-        "subheading": "Sin complicaciones ni pantallas: solo dibuja, aplica calor suave y disfruta el resultado.",
-        "media_position": "right",
+        "content_direction": "column",
+        "gap": 8,
         "section_width": "page-width",
         "background_color": "#FAF7FF",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "popsy_use_cases": {
+      "type": "popsy-use-cases",
+      "blocks": {
+        "uc_1": {
+          "type": "use_case",
+          "settings": {
+            "tag": "Sin pantallas",
+            "title": "Juego creativo en familia",
+            "description": "Fomenta la imaginación y la motricidad fina con resultados que sorprenden al instante."
+          }
+        },
+        "uc_2": {
+          "type": "use_case",
+          "settings": {
+            "tag": "Regalo perfecto",
+            "title": "Cumpleaños y ocasiones especiales",
+            "description": "Empaque listo para regalar que encanta tanto a niños como a jóvenes artistas."
+          }
+        },
+        "uc_3": {
+          "type": "use_case",
+          "settings": {
+            "tag": "Proyectos DIY",
+            "title": "Tarjetas, cuadernos y arte 3D",
+            "description": "Personaliza portadas, invitaciones y láminas con textura esponjosa única."
+          }
+        }
+      },
+      "block_order": [
+        "uc_1",
+        "uc_2",
+        "uc_3"
+      ],
+      "settings": {
+        "eyebrow": "Posibilidades infinitas",
+        "heading": "Un estudio de arte 3D en casa",
+        "subheading": "Perfecto para regalar, decorar tarjetas o compartir momentos en familia.",
+        "section_width": "page-width",
+        "background_color": "{{ settings.color_palette.background }}",
         "accent_color": "#7C3AED",
+        "padding-block-start": 56,
+        "padding-block-end": 56
+      }
+    },
+    "popsy_story": {
+      "type": "media-with-content",
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
+          "static": true,
+          "settings": {
+            "media_type": "image"
+          }
+        },
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 16
+          },
+          "blocks": {
+            "story_heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>Sobre Popsy-3D</h2>",
+                "type_preset": "h2"
+              }
+            },
+            "story_body": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Creemos en juguetes y herramientas creativas que invitan a crear con las manos, compartir en familia y transformar ideas cotidianas en recuerdos inolvidables.</p>",
+                "type_preset": "paragraph"
+              }
+            },
+            "story_cta": {
+              "type": "button",
+              "settings": {
+                "label": "Ver productos",
+                "link": "shopify://collections/all",
+                "style_class": "button"
+              }
+            }
+          },
+          "block_order": [
+            "story_heading",
+            "story_body",
+            "story_cta"
+          ]
+        }
+      },
+      "settings": {
+        "media_position": "left",
+        "media_width": "medium",
+        "media_height": "auto",
+        "section_width": "page-width",
+        "background_color": "#FAF7FF",
         "padding-block-start": 56,
         "padding-block-end": 56
       }
@@ -383,113 +471,9 @@
         "video_3"
       ],
       "settings": {
-        "heading": "Míralo en acción",
-        "subheading": "Resultados reales creados en casa en menos de 30 segundos.",
+        "heading": "Comunidad Popsy-3D en acción",
+        "subheading": "Mira cómo cobran vida las creaciones reales en casa.",
         "section_width": "page-width",
-        "padding-block-start": 56,
-        "padding-block-end": 56
-      }
-    },
-    "popsy_story": {
-      "type": "media-with-content",
-      "blocks": {
-        "media": {
-          "type": "_media-without-appearance",
-          "static": true,
-          "settings": {
-            "media_type": "image"
-          }
-        },
-        "content": {
-          "type": "_content-without-appearance",
-          "static": true,
-          "settings": {
-            "content_direction": "column",
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 16
-          },
-          "blocks": {
-            "story_heading": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>Diversión creativa lejos de las pantallas</h2>",
-                "type_preset": "h2"
-              }
-            },
-            "story_body": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Ideal para tardes en familia, proyectos escolares o regalos originales. Estimula la imaginación con una experiencia táctil única que sorprende a niños y adultos.</p>",
-                "type_preset": "paragraph"
-              }
-            }
-          },
-          "block_order": [
-            "story_heading",
-            "story_body"
-          ]
-        }
-      },
-      "settings": {
-        "media_position": "left",
-        "media_width": "medium",
-        "media_height": "auto",
-        "section_width": "page-width",
-        "padding-block-start": 48,
-        "padding-block-end": 48
-      }
-    },
-    "popsy_comparison": {
-      "type": "popsy-comparison",
-      "blocks": {
-        "row_1": {
-          "type": "row",
-          "settings": {
-            "feature": "Efecto 3D real al aplicar calor",
-            "brand_has": true,
-            "competitor_has": false
-          }
-        },
-        "row_2": {
-          "type": "row",
-          "settings": {
-            "feature": "Textura suave y esponjosa al tacto",
-            "brand_has": true,
-            "competitor_has": false
-          }
-        },
-        "row_3": {
-          "type": "row",
-          "settings": {
-            "feature": "Colores vibrantes seguros y no tóxicos",
-            "brand_has": true,
-            "competitor_has": true
-          }
-        },
-        "row_4": {
-          "type": "row",
-          "settings": {
-            "feature": "Caja lista para regalar",
-            "brand_has": true,
-            "competitor_has": false
-          }
-        }
-      },
-      "block_order": [
-        "row_1",
-        "row_2",
-        "row_3",
-        "row_4"
-      ],
-      "settings": {
-        "heading": "¿Por qué elegir Popsy-3D?",
-        "subheading": "No son marcadores comunes: compara la experiencia real.",
-        "brand_label": "Popsy-3D",
-        "competitor_label": "Otros",
-        "section_width": "page-width",
-        "accent_color": "#7C3AED",
-        "highlight_tint": "#F3E8FF",
         "padding-block-start": 56,
         "padding-block-end": 56
       }
@@ -534,140 +518,78 @@
         "review_3"
       ],
       "settings": {
-        "heading": "Lo que dicen nuestros clientes",
+        "heading": "Lo que dicen las familias",
         "average_score": "4.9 / 5",
         "review_count_label": "Basado en +500 pedidos verificados",
         "section_width": "page-width",
         "card_background": "#F3E8FF",
-        "padding-block-start": 56,
+        "padding-block-start": 48,
         "padding-block-end": 56
       }
     },
-    "popsy_faq": {
+    "popsy_newsletter": {
       "type": "section",
       "blocks": {
-        "faq_heading": {
+        "club_heading": {
           "type": "text",
           "settings": {
-            "text": "<h2>Preguntas frecuentes</h2>",
+            "text": "<h2>Únete al Club Popsy-3D</h2>",
             "width": "100%",
             "alignment": "center",
             "type_preset": "h2",
-            "padding-block-end": 16
+            "text_color": "#FFFFFF"
           }
         },
-        "faq_accordion": {
-          "type": "accordion",
+        "club_sub": {
+          "type": "text",
           "settings": {
-            "icon": "plus",
-            "dividers": true,
-            "type_preset": "h5"
-          },
-          "blocks": {
-            "faq_1": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "¿Cómo funciona el efecto 3D?",
-                "open_by_default": false
-              },
-              "blocks": {
-                "faq_1_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Dibuja normalmente sobre papel o cartulina y aplica aire caliente con un secador de pelo durante unos segundos. La tinta especial se expande creando un relieve suave en 3D.</p>"
-                  }
-                }
-              },
-              "block_order": [
-                "faq_1_text"
-              ]
-            },
-            "faq_2": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "¿Incluye el secador de pelo?",
-                "open_by_default": false
-              },
-              "blocks": {
-                "faq_2_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>No, funciona con cualquier secador de pelo doméstico convencional que tengas en casa.</p>"
-                  }
-                }
-              },
-              "block_order": [
-                "faq_2_text"
-              ]
-            },
-            "faq_3": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "¿Es seguro para niños?",
-                "open_by_default": false
-              },
-              "blocks": {
-                "faq_3_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Sí, la tinta es no tóxica. Recomendamos la supervisión de un adulto al momento de usar el secador de pelo.</p>"
-                  }
-                }
-              },
-              "block_order": [
-                "faq_3_text"
-              ]
-            },
-            "faq_4": {
-              "type": "_accordion-row",
-              "settings": {
-                "heading": "¿Cuánto tarda el envío?",
-                "open_by_default": false
-              },
-              "blocks": {
-                "faq_4_text": {
-                  "type": "text",
-                  "settings": {
-                    "text": "<p>Los pedidos se despachan en 24–48 horas hábiles y recibirás tu código de rastreo por correo electrónico.</p>"
-                  }
-                }
-              },
-              "block_order": [
-                "faq_4_text"
-              ]
-            }
-          },
-          "block_order": [
-            "faq_1",
-            "faq_2",
-            "faq_3",
-            "faq_4"
-          ]
+            "text": "<p>Recibe ideas de manualidades 3D, nuevos colores y lanzamientos antes que nadie.</p>",
+            "width": "100%",
+            "alignment": "center",
+            "type_preset": "paragraph",
+            "text_color": "#FFFFFF",
+            "padding-block-end": 8
+          }
+        },
+        "club_signup": {
+          "type": "email-signup",
+          "settings": {
+            "width": "custom",
+            "custom_width": 60,
+            "width_mobile": "fill",
+            "integrated_button": true,
+            "style_class": "button-custom",
+            "custom_button_background": "#FFA41C",
+            "custom_button_text": "#FFFFFF",
+            "custom_button_border": "#FFA41C"
+          }
         }
       },
       "block_order": [
-        "faq_heading",
-        "faq_accordion"
+        "club_heading",
+        "club_sub",
+        "club_signup"
       ],
       "settings": {
         "content_direction": "column",
-        "gap": 16,
+        "horizontal_alignment_flex_direction_column": "center",
+        "gap": 12,
         "section_width": "page-width",
-        "padding-block-start": 48,
-        "padding-block-end": 64
+        "background_color": "#2E1065",
+        "padding-block-start": 56,
+        "padding-block-end": 56
       }
     }
   },
   "order": [
-    "popsy_countdown",
-    "popsy_marquee",
     "hero_jVaWmY",
+    "popsy_pillars",
     "product_list_fa6P9H",
-    "popsy_steps",
-    "popsy_ugc",
+    "popsy_before_after",
+    "popsy_use_cases",
     "popsy_story",
-    "popsy_comparison",
+    "popsy_ugc",
     "popsy_reviews",
-    "popsy_faq"
+    "popsy_newsletter"
   ]
 }

@@ -255,6 +255,10 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
+    "popsy_pillars": "Popsy-3D: Brand pillars",
+    "popsy_pillar": "Pillar",
+    "popsy_use_cases": "Popsy-3D: Creative use cases",
+    "popsy_use_case": "Use case",
     "popsy_countdown_bar": "Popsy-3D: Countdown bar",
     "popsy_steps": "Popsy-3D: 3-step how it works",
     "popsy_step": "Step",
@@ -436,6 +440,8 @@
     "comparison_slider": "Comparison slider"
   },
   "options": {
+    "popsy_truck": "Shipping truck",
+    "popsy_shield": "Guarantee shield",
     "popsy_evergreen": "Daily reset (evergreen)",
     "popsy_fixed_date": "Fixed end date",
     "popsy_sparkles": "Sparkles",

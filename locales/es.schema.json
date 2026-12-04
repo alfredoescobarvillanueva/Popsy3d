@@ -9,6 +9,10 @@
  */
 {
   "names": {
+    "popsy_pillars": "Popsy-3D: Pilares de marca",
+    "popsy_pillar": "Pilar",
+    "popsy_use_cases": "Popsy-3D: Casos de uso creativos",
+    "popsy_use_case": "Caso de uso",
     "popsy_countdown_bar": "Popsy-3D: Barra con cuenta regresiva",
     "popsy_steps": "Popsy-3D: Cómo funciona (3 pasos)",
     "popsy_step": "Paso",
@@ -623,6 +627,8 @@
     "show_physical_stores": "Mostrar tiendas físicas"
   },
   "options": {
+    "popsy_truck": "Envío / Camión",
+    "popsy_shield": "Escudo de garantía",
     "popsy_evergreen": "Reinicio diario (siempre activo)",
     "popsy_fixed_date": "Fecha fija",
     "popsy_sparkles": "Destellos",

@@ -1,0 +1,342 @@
+{% comment %}
+  Section contract.
+  3-column editorial showcase of creative use-cases for the Popsy-3D home page.
+  @example
+  <!-- Added to templates/index.json -->
+{% endcomment %}
+
+{% liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+%}
+
+<div class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"></div>
+<section
+  class="section section--{{ section.settings.section_width }} popsy-use-cases spacing-style{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  style="
+    {% render 'spacing-style', settings: section.settings %}
+    --popsy-uc-accent: {{ section.settings.accent_color }};
+  "
+>
+  <div class="popsy-use-cases__header">
+    {% if section.settings.eyebrow != blank %}
+      <p class="popsy-use-cases__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {% endif %}
+    {% if section.settings.heading != blank %}
+      <h2 class="popsy-use-cases__heading">{{ section.settings.heading | escape }}</h2>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p class="popsy-use-cases__subheading">{{ section.settings.subheading | escape }}</p>
+    {% endif %}
+  </div>
+
+  <div class="popsy-use-cases__grid">
+    {% for block in section.blocks %}
+      <article class="popsy-use-cases__card" {{ block.shopify_attributes }}>
+        <div class="popsy-use-cases__media">
+          {% if block.settings.image != blank %}
+            {{
+              block.settings.image
+              | image_url: width: 900
+              | image_tag:
+                loading: 'lazy',
+                widths: '400, 600, 900',
+                sizes: '(min-width: 750px) 31vw, 100vw',
+                class: 'popsy-use-cases__img'
+            }}
+          {% else %}
+            <div class="popsy-use-cases__placeholder">
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'popsy-use-cases__placeholder-svg' }}
+            </div>
+          {% endif %}
+          {% if block.settings.tag != blank %}
+            <span class="popsy-use-cases__tag">{{ block.settings.tag | escape }}</span>
+          {% endif %}
+        </div>
+
+        <div class="popsy-use-cases__body">
+          {% if block.settings.title != blank %}
+            <h3 class="popsy-use-cases__title">{{ block.settings.title | escape }}</h3>
+          {% endif %}
+          {% if block.settings.description != blank %}
+            <p class="popsy-use-cases__desc">{{ block.settings.description | escape }}</p>
+          {% endif %}
+          {% if block.settings.link_label != blank and block.settings.link != blank %}
+            <a class="popsy-use-cases__link" href="{{ block.settings.link }}">
+              {{ block.settings.link_label | escape }} →
+            </a>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .popsy-use-cases__header {
+    text-align: center;
+    max-width: 42rem;
+    margin: 0 auto 2.25rem;
+  }
+
+  .popsy-use-cases__eyebrow {
+    margin: 0 0 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--popsy-uc-accent, #7c3aed);
+  }
+
+  .popsy-use-cases__heading {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .popsy-use-cases__subheading {
+    margin: 0;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-75));
+  }
+
+  .popsy-use-cases__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .popsy-use-cases__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  .popsy-use-cases__card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.125rem;
+    overflow: hidden;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    background-color: var(--color-background);
+    min-width: 0;
+  }
+
+  .popsy-use-cases__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: rgb(var(--color-foreground-rgb) / var(--opacity-5));
+  }
+
+  .popsy-use-cases__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .popsy-use-cases__placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+
+  .popsy-use-cases__placeholder-svg {
+    width: 55%;
+    height: 55%;
+    opacity: 0.4;
+  }
+
+  .popsy-use-cases__tag {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background-color: var(--popsy-uc-accent, #7c3aed);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .popsy-use-cases__body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+  }
+
+  .popsy-use-cases__title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .popsy-use-cases__desc {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-75));
+    flex: 1;
+  }
+
+  .popsy-use-cases__link {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--popsy-uc-accent, #7c3aed);
+    text-decoration: none;
+  }
+
+  .popsy-use-cases__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.popsy_use_cases",
+  "blocks": [
+    {
+      "type": "use_case",
+      "name": "t:names.popsy_use_case",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:settings.image"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "t:settings.popsy_badge_text",
+          "default": "Ideal para regalo"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:settings.heading",
+          "default": "Tardes creativas sin pantallas"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "t:settings.popsy_description",
+          "default": "Convierte cualquier dibujo sobre papel o cartulina en una obra táctil en segundos."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:settings.popsy_link_text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:settings.link"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:settings.popsy_eyebrow",
+      "default": "Posibilidades infinitas"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Un estudio de arte 3D en casa"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:settings.popsy_subheading",
+      "default": "Perfecto para regalar, decorar tarjetas o compartir momentos en familia."
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        { "value": "page-width", "label": "t:options.page" },
+        { "value": "full-width", "label": "t:options.full" }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "default": "#FAF7FF"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "t:settings.popsy_accent_color",
+      "default": "#7C3AED"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.popsy_use_cases",
+      "blocks": [
+        {
+          "type": "use_case",
+          "settings": {
+            "tag": "Sin pantallas",
+            "title": "Juego creativo en familia",
+            "description": "Fomenta la imaginación y la motricidad fina con resultados que sorprenden al instante."
+          }
+        },
+        {
+          "type": "use_case",
+          "settings": {
+            "tag": "Regalo perfecto",
+            "title": "Cumpleaños y ocasiones especiales",
+            "description": "Empaque listo para regalar que encanta tanto a niños como a jóvenes artistas."
+          }
+        },
+        {
+          "type": "use_case",
+          "settings": {
+            "tag": "Proyectos DIY",
+            "title": "Tarjetas, cuadernos y arte 3D",
+            "description": "Personaliza portadas, invitaciones y láminas con textura esponjosa única."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
