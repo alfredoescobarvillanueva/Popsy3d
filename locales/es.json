@@ -386,5 +386,22 @@
       "success_moderated": "Comentario publicado y a la espera de moderación",
       "success": "Comentario publicado"
     }
+  },
+  "popsy": {
+    "countdown": {
+      "days": "d",
+      "hours": "h",
+      "minutes": "m",
+      "seconds": "s"
+    },
+    "comparison": {
+      "feature_column": "Característica",
+      "included": "Incluido",
+      "not_included": "No incluido"
+    },
+    "reviews": {
+      "stars_label": "{{ count }} de 5 estrellas",
+      "verified": "Compra verificada"
+    }
   }
 }

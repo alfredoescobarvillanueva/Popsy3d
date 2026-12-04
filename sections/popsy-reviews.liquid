@@ -1,0 +1,340 @@
+{% comment %}
+  Section contract.
+  Social proof reviews grid with summary score, verified buyer badges, and optional customer photos.
+  @example
+  <!-- Added to product.popsy-3d template -->
+{% endcomment %}
+
+{% liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+%}
+
+<div class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"></div>
+<section
+  id="popsy-reviews"
+  class="section section--{{ section.settings.section_width }} popsy-reviews spacing-style{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  style="
+    {% render 'spacing-style', settings: section.settings %}
+    --popsy-reviews-card-bg: {{ section.settings.card_background }};
+  "
+>
+  <div class="popsy-reviews__header">
+    {% if section.settings.heading != blank %}
+      <h2 class="popsy-reviews__heading">{{ section.settings.heading | escape }}</h2>
+    {% endif %}
+
+    <div class="popsy-reviews__summary">
+      <span class="popsy-reviews__stars" aria-hidden="true">★★★★★</span>
+      <strong class="popsy-reviews__score">{{ section.settings.average_score | escape }}</strong>
+      <span class="popsy-reviews__count">{{ section.settings.review_count_label | escape }}</span>
+    </div>
+  </div>
+
+  <div class="popsy-reviews__grid">
+    {% for block in section.blocks %}
+      <article class="popsy-reviews__card" {{ block.shopify_attributes }}>
+        {% if block.settings.photo != blank %}
+          <div class="popsy-reviews__photo-wrap">
+            {{
+              block.settings.photo
+              | image_url: width: 720
+              | image_tag:
+                loading: 'lazy',
+                widths: '360, 540, 720',
+                sizes: '(min-width: 750px) 30vw, 90vw',
+                class: 'popsy-reviews__photo'
+            }}
+          </div>
+        {% endif %}
+
+        <div class="popsy-reviews__body">
+          <div class="popsy-reviews__meta">
+            <span class="popsy-reviews__card-stars" aria-label="{{ 'popsy.reviews.stars_label' | t: count: block.settings.rating }}">
+              {% for i in (1..block.settings.rating) %}★{% endfor %}
+            </span>
+            {% if block.settings.verified %}
+              <span class="popsy-reviews__verified">✓ {{ 'popsy.reviews.verified' | t }}</span>
+            {% endif %}
+          </div>
+
+          {% if block.settings.title != blank %}
+            <h3 class="popsy-reviews__title">{{ block.settings.title | escape }}</h3>
+          {% endif %}
+          {% if block.settings.quote != blank %}
+            <p class="popsy-reviews__quote">{{ block.settings.quote | escape }}</p>
+          {% endif %}
+          {% if block.settings.author != blank %}
+            <p class="popsy-reviews__author">{{ block.settings.author | escape }}</p>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .popsy-reviews__header {
+    text-align: center;
+    max-width: 40rem;
+    margin: 0 auto 2rem;
+  }
+
+  .popsy-reviews__heading {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .popsy-reviews__summary {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background-color: var(--popsy-reviews-card-bg, #f3e8ff);
+    font-size: 0.9375rem;
+  }
+
+  .popsy-reviews__stars,
+  .popsy-reviews__card-stars {
+    color: #f59e0b;
+    letter-spacing: 0.05em;
+  }
+
+  .popsy-reviews__count {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-75));
+  }
+
+  .popsy-reviews__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .popsy-reviews__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .popsy-reviews__card {
+    display: flex;
+    flex-direction: column;
+    border-radius: 1rem;
+    overflow: hidden;
+    background-color: var(--popsy-reviews-card-bg, #f3e8ff);
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    min-width: 0;
+  }
+
+  .popsy-reviews__photo-wrap {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .popsy-reviews__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .popsy-reviews__body {
+    padding: 1.125rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+  }
+
+  .popsy-reviews__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .popsy-reviews__verified {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #136f4a;
+  }
+
+  .popsy-reviews__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .popsy-reviews__quote {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-85));
+    flex: 1;
+  }
+
+  .popsy-reviews__author {
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-75));
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.popsy_reviews",
+  "blocks": [
+    {
+      "type": "review",
+      "name": "t:names.popsy_review_card",
+      "limit": 9,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "t:settings.image"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "t:settings.popsy_rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "t:settings.popsy_verified",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:settings.heading",
+          "default": "¡Les encantó en casa!"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "t:settings.text",
+          "default": "Se hincha súper rápido con el secador y los colores quedan geniales."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "t:settings.popsy_author",
+          "default": "Lucía M. · Madrid"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Lo que dicen nuestros clientes"
+    },
+    {
+      "type": "text",
+      "id": "average_score",
+      "label": "t:settings.popsy_average_score",
+      "default": "4.9 / 5"
+    },
+    {
+      "type": "text",
+      "id": "review_count_label",
+      "label": "t:settings.popsy_review_count",
+      "default": "Basado en +500 pedidos verificados"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "t:settings.popsy_card_background",
+      "default": "#F3E8FF"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.popsy_reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "title": "El mejor regalo sin pantallas",
+            "quote": "Pasaron toda la tarde creando tarjetas en 3D. Muy fácil de usar y cero desorden.",
+            "author": "Camila R."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Efecto 3D real",
+            "quote": "Pensé que era exageración del video, pero al pasar el secador se infla al instante.",
+            "author": "Diego P."
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "title": "Pedí el pack de 2 y fue un acierto",
+            "quote": "Llegó rápido, bien empaquetado y listo para regalar. Volveré a pedir.",
+            "author": "Sofía L."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

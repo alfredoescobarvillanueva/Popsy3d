@@ -1,0 +1,162 @@
+{% doc %}
+  Renders a 2x2 grid of short value-proposition chips with inline SVG icons inside the product buy box.
+{% enddoc %}
+
+{% assign block_settings = block.settings %}
+
+<div
+  class="popsy-value-props"
+  style="--popsy-vp-accent: {{ block_settings.accent_color }};"
+  {{ block.shopify_attributes }}
+>
+  {% for i in (1..4) %}
+    {% liquid
+      assign text_key = 'item_' | append: i | append: '_text'
+      assign icon_key = 'item_' | append: i | append: '_icon'
+      assign item_text = block_settings[text_key]
+      assign item_icon = block_settings[icon_key]
+    %}
+    {% if item_text != blank %}
+      <div class="popsy-value-props__item">
+        <span class="popsy-value-props__icon" aria-hidden="true">
+          {% case item_icon %}
+            {% when 'sparkles' %}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+            {% when 'flame' %}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+            {% when 'gift' %}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+            {% else %}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          {% endcase %}
+        </span>
+        <span class="popsy-value-props__text">{{ item_text | escape }}</span>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+
+{% stylesheet %}
+  .popsy-value-props {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+    width: 100%;
+  }
+
+  .popsy-value-props__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    background-color: var(--color-background);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    min-width: 0;
+  }
+
+  .popsy-value-props__icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    color: var(--popsy-vp-accent, #7c3aed);
+  }
+
+  .popsy-value-props__text {
+    overflow-wrap: break-word;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.popsy_value_props",
+  "tag": null,
+  "settings": [
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "t:settings.popsy_accent_color",
+      "default": "#7C3AED"
+    },
+    {
+      "type": "select",
+      "id": "item_1_icon",
+      "label": "t:settings.icon",
+      "options": [
+        { "value": "sparkles", "label": "t:options.popsy_sparkles" },
+        { "value": "flame", "label": "t:options.popsy_flame" },
+        { "value": "gift", "label": "t:options.popsy_gift" },
+        { "value": "check", "label": "t:options.popsy_check" }
+      ],
+      "default": "sparkles"
+    },
+    {
+      "type": "text",
+      "id": "item_1_text",
+      "label": "t:settings.text",
+      "default": "Efecto 3D real"
+    },
+    {
+      "type": "select",
+      "id": "item_2_icon",
+      "label": "t:settings.icon",
+      "options": [
+        { "value": "sparkles", "label": "t:options.popsy_sparkles" },
+        { "value": "flame", "label": "t:options.popsy_flame" },
+        { "value": "gift", "label": "t:options.popsy_gift" },
+        { "value": "check", "label": "t:options.popsy_check" }
+      ],
+      "default": "flame"
+    },
+    {
+      "type": "text",
+      "id": "item_2_text",
+      "label": "t:settings.text",
+      "default": "Solo aplica calor"
+    },
+    {
+      "type": "select",
+      "id": "item_3_icon",
+      "label": "t:settings.icon",
+      "options": [
+        { "value": "sparkles", "label": "t:options.popsy_sparkles" },
+        { "value": "flame", "label": "t:options.popsy_flame" },
+        { "value": "gift", "label": "t:options.popsy_gift" },
+        { "value": "check", "label": "t:options.popsy_check" }
+      ],
+      "default": "check"
+    },
+    {
+      "type": "text",
+      "id": "item_3_text",
+      "label": "t:settings.text",
+      "default": "Seguro y no tóxico"
+    },
+    {
+      "type": "select",
+      "id": "item_4_icon",
+      "label": "t:settings.icon",
+      "options": [
+        { "value": "sparkles", "label": "t:options.popsy_sparkles" },
+        { "value": "flame", "label": "t:options.popsy_flame" },
+        { "value": "gift", "label": "t:options.popsy_gift" },
+        { "value": "check", "label": "t:options.popsy_check" }
+      ],
+      "default": "gift"
+    },
+    {
+      "type": "text",
+      "id": "item_4_text",
+      "label": "t:settings.text",
+      "default": "Listo para regalar"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.popsy_value_props"
+    }
+  ]
+}
+{% endschema %}

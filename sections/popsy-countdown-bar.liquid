@@ -1,0 +1,248 @@
+{% comment %}
+  Section contract.
+  Top urgency countdown bar for dropshipping promotions (evergreen daily or fixed date).
+  @example
+  <!-- Added to header-group or product template -->
+{% endcomment %}
+
+<script
+  src="{{ 'popsy-countdown.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+{% render 'contrast-override',
+  background_color: section.settings.background_color,
+  text_color: section.settings.text_color,
+  section_id: section.id
+%}
+
+<div class="section-background color-custom-{{ section.id }}"></div>
+<aside
+  class="popsy-countdown-bar section section--full-width color-custom-{{ section.id }} spacing-style"
+  style="{% render 'spacing-padding', settings: section.settings %}; --popsy-countdown-accent: {{ section.settings.accent_color }};"
+  aria-label="{{ section.settings.heading | escape }}"
+>
+  <div class="popsy-countdown-bar__inner">
+    {% if section.settings.badge_text != blank %}
+      <span class="popsy-countdown-bar__badge">{{ section.settings.badge_text | escape }}</span>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <p class="popsy-countdown-bar__text">{{ section.settings.heading | escape }}</p>
+    {% endif %}
+
+    <popsy-countdown
+      class="popsy-countdown-bar__timer"
+      data-mode="{{ section.settings.mode }}"
+      data-end-date="{{ section.settings.end_date | escape }}"
+      aria-live="off"
+    >
+      {% if section.settings.mode == 'fixed' %}
+        <span class="popsy-countdown-bar__unit">
+          <strong data-unit="days">00</strong>
+          <small>{{ 'popsy.countdown.days' | t }}</small>
+        </span>
+        <span class="popsy-countdown-bar__sep" aria-hidden="true">:</span>
+      {% endif %}
+      <span class="popsy-countdown-bar__unit">
+        <strong data-unit="hours">00</strong>
+        <small>{{ 'popsy.countdown.hours' | t }}</small>
+      </span>
+      <span class="popsy-countdown-bar__sep" aria-hidden="true">:</span>
+      <span class="popsy-countdown-bar__unit">
+        <strong data-unit="minutes">00</strong>
+        <small>{{ 'popsy.countdown.minutes' | t }}</small>
+      </span>
+      <span class="popsy-countdown-bar__sep" aria-hidden="true">:</span>
+      <span class="popsy-countdown-bar__unit">
+        <strong data-unit="seconds">00</strong>
+        <small>{{ 'popsy.countdown.seconds' | t }}</small>
+      </span>
+    </popsy-countdown>
+
+    {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
+      <a class="popsy-countdown-bar__link" href="{{ section.settings.cta_link }}">
+        {{ section.settings.cta_label | escape }}
+      </a>
+    {% endif %}
+  </div>
+</aside>
+
+{% stylesheet %}
+  .popsy-countdown-bar {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .popsy-countdown-bar__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.875rem;
+    padding-inline: var(--padding-md, 1rem);
+    text-align: center;
+  }
+
+  .popsy-countdown-bar__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background-color: var(--popsy-countdown-accent, #ffa41c);
+    color: #1c1414;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .popsy-countdown-bar__text {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .popsy-countdown-bar__timer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .popsy-countdown-bar__unit {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.2rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: 0.375rem;
+    background-color: rgb(255 255 255 / 0.14);
+    border: 1px solid rgb(255 255 255 / 0.22);
+    font-size: 0.8125rem;
+    line-height: 1.2;
+  }
+
+  .popsy-countdown-bar__unit strong {
+    font-weight: 700;
+  }
+
+  .popsy-countdown-bar__unit small {
+    font-size: 0.6875rem;
+    opacity: 0.85;
+  }
+
+  .popsy-countdown-bar__sep {
+    font-weight: 700;
+    opacity: 0.75;
+  }
+
+  .popsy-countdown-bar__link {
+    color: inherit;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.popsy_countdown_bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "t:settings.popsy_badge_text",
+      "default": "Oferta flash"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Descuento especial termina hoy en:"
+    },
+    {
+      "type": "select",
+      "id": "mode",
+      "label": "t:settings.popsy_countdown_mode",
+      "options": [
+        {
+          "value": "evergreen",
+          "label": "t:options.popsy_evergreen"
+        },
+        {
+          "value": "fixed",
+          "label": "t:options.popsy_fixed_date"
+        }
+      ],
+      "default": "evergreen"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "t:settings.popsy_end_date",
+      "info": "t:info.popsy_end_date",
+      "default": "2026-12-31T23:59:59",
+      "visible_if": "{{ section.settings.mode == 'fixed' }}"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:settings.popsy_link_text"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:settings.link"
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "default": "#2E1065"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:settings.text_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "t:settings.popsy_accent_color",
+      "default": "#FFA41C"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top_padding",
+      "min": 4,
+      "max": 28,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom_padding",
+      "min": 4,
+      "max": 28,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.popsy_countdown_bar"
+    }
+  ]
+}
+{% endschema %}

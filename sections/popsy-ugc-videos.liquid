@@ -1,0 +1,264 @@
+{% comment %}
+  Section contract.
+  Responsive UGC / demo video grid on desktop and horizontal scroll-snap carousel on mobile.
+  @example
+  <!-- Added to product.popsy-3d template -->
+{% endcomment %}
+
+{% liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+%}
+
+<div class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"></div>
+<section
+  class="section section--{{ section.settings.section_width }} popsy-ugc spacing-style{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div class="popsy-ugc__header">
+    {% if section.settings.heading != blank %}
+      <h2 class="popsy-ugc__heading">{{ section.settings.heading | escape }}</h2>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p class="popsy-ugc__subheading">{{ section.settings.subheading | escape }}</p>
+    {% endif %}
+  </div>
+
+  <div class="popsy-ugc__track">
+    {% for block in section.blocks %}
+      <article class="popsy-ugc__card" {{ block.shopify_attributes }}>
+        <div class="popsy-ugc__media">
+          {% if block.settings.video != blank %}
+            {{
+              block.settings.video
+              | video_tag:
+                image_size: '720x',
+                autoplay: false,
+                loop: true,
+                muted: false,
+                controls: true,
+                playsinline: true,
+                class: 'popsy-ugc__video'
+            }}
+          {% elsif block.settings.poster_image != blank %}
+            {{
+              block.settings.poster_image
+              | image_url: width: 800
+              | image_tag:
+                loading: 'lazy',
+                widths: '400, 600, 800',
+                sizes: '(min-width: 750px) 30vw, 75vw',
+                class: 'popsy-ugc__img'
+            }}
+          {% else %}
+            <div class="popsy-ugc__placeholder">
+              {{ 'image' | placeholder_svg_tag: 'popsy-ugc__placeholder-svg' }}
+            </div>
+          {% endif %}
+        </div>
+
+        {% if block.settings.caption != blank %}
+          <p class="popsy-ugc__caption">{{ block.settings.caption | escape }}</p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .popsy-ugc__header {
+    text-align: center;
+    max-width: 40rem;
+    margin: 0 auto 1.75rem;
+  }
+
+  .popsy-ugc__heading {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .popsy-ugc__subheading {
+    margin: 0;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-75));
+  }
+
+  .popsy-ugc__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 76%;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  @media screen and (min-width: 750px) {
+    .popsy-ugc__track {
+      grid-auto-flow: initial;
+      grid-auto-columns: initial;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      overflow-x: visible;
+      scroll-snap-type: none;
+    }
+  }
+
+  .popsy-ugc__card {
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    min-width: 0;
+  }
+
+  .popsy-ugc__media {
+    aspect-ratio: 9 / 14;
+    border-radius: 1rem;
+    overflow: hidden;
+    background-color: rgb(var(--color-foreground-rgb) / var(--opacity-5));
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+  }
+
+  .popsy-ugc__video,
+  .popsy-ugc__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .popsy-ugc__placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+
+  .popsy-ugc__placeholder-svg {
+    width: 50%;
+    height: 50%;
+    opacity: 0.4;
+  }
+
+  .popsy-ugc__caption {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-align: center;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.popsy_ugc_videos",
+  "blocks": [
+    {
+      "type": "video_card",
+      "name": "t:names.popsy_ugc_video_card",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "t:settings.video"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster_image",
+          "label": "t:settings.image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "t:settings.popsy_caption",
+          "default": "Mira el efecto 3D en segundos"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Míralo en acción"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:settings.popsy_subheading",
+      "default": "Resultados reales creados en casa en menos de 30 segundos."
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.popsy_ugc_videos",
+      "blocks": [
+        {
+          "type": "video_card",
+          "settings": {
+            "caption": "Dibuja y aplica calor"
+          }
+        },
+        {
+          "type": "video_card",
+          "settings": {
+            "caption": "Textura 3D al instante"
+          }
+        },
+        {
+          "type": "video_card",
+          "settings": {
+            "caption": "Diversión sin pantallas"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

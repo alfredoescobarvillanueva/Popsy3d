@@ -1,0 +1,79 @@
+{% doc %}
+  Renders a compact 3-item trust row below the add-to-cart button.
+{% enddoc %}
+
+{% assign block_settings = block.settings %}
+
+<div class="popsy-trust-row" {{ block.shopify_attributes }}>
+  {% if block_settings.badge_1 != blank %}
+    <span class="popsy-trust-row__item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <span>{{ block_settings.badge_1 | escape }}</span>
+    </span>
+  {% endif %}
+  {% if block_settings.badge_2 != blank %}
+    <span class="popsy-trust-row__item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span>{{ block_settings.badge_2 | escape }}</span>
+    </span>
+  {% endif %}
+  {% if block_settings.badge_3 != blank %}
+    <span class="popsy-trust-row__item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>{{ block_settings.badge_3 | escape }}</span>
+    </span>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .popsy-trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem 1.125rem;
+    width: 100%;
+    padding-block: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-75));
+  }
+
+  .popsy-trust-row__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.popsy_trust_row",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge_1",
+      "label": "t:settings.text",
+      "default": "Envío rastreado"
+    },
+    {
+      "type": "text",
+      "id": "badge_2",
+      "label": "t:settings.text",
+      "default": "Pago 100% seguro"
+    },
+    {
+      "type": "text",
+      "id": "badge_3",
+      "label": "t:settings.text",
+      "default": "Garantía 30 días"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.popsy_trust_row"
+    }
+  ]
+}
+{% endschema %}

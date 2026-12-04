@@ -1,0 +1,67 @@
+{% doc %}
+  Renders a compact rating badge that links to the reviews section on the product page.
+{% enddoc %}
+
+{% assign block_settings = block.settings %}
+
+<div class="popsy-rating-badge" {{ block.shopify_attributes }}>
+  <a
+    href="{{ block_settings.anchor_link | default: '#popsy-reviews' }}"
+    class="popsy-rating-badge__link"
+  >
+    <span class="popsy-rating-badge__stars" aria-hidden="true">★★★★★</span>
+    <span class="popsy-rating-badge__label">{{ block_settings.label | escape }}</span>
+  </a>
+</div>
+
+{% stylesheet %}
+  .popsy-rating-badge__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    text-decoration: none;
+    color: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .popsy-rating-badge__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .popsy-rating-badge__stars {
+    color: #f59e0b;
+    letter-spacing: 0.04em;
+  }
+
+  .popsy-rating-badge__label {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-85));
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.popsy_rating_badge",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:settings.text",
+      "default": "4.9/5 | +500 clientes felices"
+    },
+    {
+      "type": "text",
+      "id": "anchor_link",
+      "label": "t:settings.link",
+      "default": "#popsy-reviews"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.popsy_rating_badge"
+    }
+  ]
+}
+{% endschema %}

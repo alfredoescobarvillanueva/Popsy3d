@@ -9,6 +9,18 @@
  */
 {
   "names": {
+    "popsy_countdown_bar": "Popsy-3D: Barra con cuenta regresiva",
+    "popsy_steps": "Popsy-3D: Cómo funciona (3 pasos)",
+    "popsy_step": "Paso",
+    "popsy_comparison": "Popsy-3D: Tabla comparativa",
+    "popsy_comparison_row": "Fila comparativa",
+    "popsy_ugc_videos": "Popsy-3D: Videos UGC",
+    "popsy_ugc_video_card": "Tarjeta de video",
+    "popsy_reviews": "Popsy-3D: Reseñas de clientes",
+    "popsy_review_card": "Tarjeta de reseña",
+    "popsy_rating_badge": "Popsy-3D: Insignia de calificación",
+    "popsy_value_props": "Popsy-3D: Beneficios 2x2",
+    "popsy_trust_row": "Popsy-3D: Fila de confianza",
     "404": "404",
     "colors": "Paleta de colores",
     "custom_section": "Sección personalizada",
@@ -171,6 +183,27 @@
     "disclosures": "Divulgaciones"
   },
   "settings": {
+    "popsy_badge_text": "Texto de insignia",
+    "popsy_link_text": "Texto del enlace",
+    "popsy_description": "Descripción",
+    "popsy_subheading": "Subtítulo",
+    "popsy_caption": "Leyenda",
+    "popsy_countdown_mode": "Modo de cuenta regresiva",
+    "popsy_end_date": "Fecha de finalización",
+    "popsy_accent_color": "Color de acento",
+    "popsy_eyebrow": "Subtítulo superior",
+    "popsy_feature": "Característica",
+    "popsy_brand_has": "Incluido en nuestro producto",
+    "popsy_competitor_has": "Incluido en alternativas",
+    "popsy_brand_label": "Título columna marca",
+    "popsy_competitor_label": "Título columna competencia",
+    "popsy_highlight_tint": "Tinte columna destacada",
+    "popsy_rating": "Calificación (estrellas)",
+    "popsy_verified": "Insignia compra verificada",
+    "popsy_author": "Autor",
+    "popsy_average_score": "Puntuación promedio",
+    "popsy_review_count": "Texto de cantidad de reseñas",
+    "popsy_card_background": "Fondo de tarjetas",
     "alignment": "Alineación",
     "autoplay": "Reproducción automática",
     "background": "Fondo",
@@ -588,6 +621,12 @@
     "show_physical_stores": "Mostrar tiendas físicas"
   },
   "options": {
+    "popsy_evergreen": "Reinicio diario (siempre activo)",
+    "popsy_fixed_date": "Fecha fija",
+    "popsy_sparkles": "Destellos",
+    "popsy_flame": "Calor / Llama",
+    "popsy_gift": "Regalo",
+    "popsy_check": "Check",
     "apple": "Apple",
     "arrow": "Flecha",
     "auto": "Auto",
@@ -1093,6 +1132,7 @@
     "disclosures": "Divulgaciones"
   },
   "info": {
+    "popsy_end_date": "Formato ISO (ej. 2026-12-31T23:59:59)",
     "carousel_layout_on_mobile": "En dispositivos móviles siempre se usa el carrusel",
     "video_alt_text": "Describe el video para personas usuarias de tecnologías de asistencia",
     "video_autoplay": "Los videos estarán silenciados de forma predeterminada",

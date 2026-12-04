@@ -1,0 +1,344 @@
+{% comment %}
+  Section contract.
+  Two-column comparison table highlighting Popsy-3D advantages over ordinary alternatives.
+  @example
+  <!-- Added to product.popsy-3d template -->
+{% endcomment %}
+
+{% liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+%}
+
+<div class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"></div>
+<section
+  class="section section--{{ section.settings.section_width }} popsy-comparison spacing-style{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  style="
+    {% render 'spacing-style', settings: section.settings %}
+    --popsy-cmp-accent: {{ section.settings.accent_color }};
+    --popsy-cmp-tint: {{ section.settings.highlight_tint }};
+  "
+>
+  <div class="popsy-comparison__header">
+    {% if section.settings.heading != blank %}
+      <h2 class="popsy-comparison__heading">{{ section.settings.heading | escape }}</h2>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p class="popsy-comparison__subheading">{{ section.settings.subheading | escape }}</p>
+    {% endif %}
+  </div>
+
+  <div class="popsy-comparison__table-wrap">
+    <table class="popsy-comparison__table">
+      <thead>
+        <tr>
+          <th scope="col" class="popsy-comparison__col-feature">
+            <span class="visually-hidden">{{ 'popsy.comparison.feature_column' | t }}</span>
+          </th>
+          <th scope="col" class="popsy-comparison__col-us">
+            {{ section.settings.brand_label | escape }}
+          </th>
+          <th scope="col" class="popsy-comparison__col-them">
+            {{ section.settings.competitor_label | escape }}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for block in section.blocks %}
+          <tr {{ block.shopify_attributes }}>
+            <th scope="row" class="popsy-comparison__feature">{{ block.settings.feature | escape }}</th>
+            <td class="popsy-comparison__cell popsy-comparison__cell--us">
+              {% if block.settings.brand_has %}
+                <span class="popsy-comparison__icon popsy-comparison__icon--yes" aria-label="{{ 'popsy.comparison.included' | t }}">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              {% else %}
+                <span class="popsy-comparison__icon popsy-comparison__icon--no" aria-label="{{ 'popsy.comparison.not_included' | t }}">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              {% endif %}
+            </td>
+            <td class="popsy-comparison__cell popsy-comparison__cell--them">
+              {% if block.settings.competitor_has %}
+                <span class="popsy-comparison__icon popsy-comparison__icon--muted-yes" aria-label="{{ 'popsy.comparison.included' | t }}">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4.5 10.5L8.2 14.2L15.5 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              {% else %}
+                <span class="popsy-comparison__icon popsy-comparison__icon--no" aria-label="{{ 'popsy.comparison.not_included' | t }}">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% stylesheet %}
+  .popsy-comparison__header {
+    text-align: center;
+    max-width: 40rem;
+    margin: 0 auto 2rem;
+  }
+
+  .popsy-comparison__heading {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .popsy-comparison__subheading {
+    margin: 0;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-75));
+    font-size: 1rem;
+  }
+
+  .popsy-comparison__table-wrap {
+    max-width: 52rem;
+    margin-inline: auto;
+    border-radius: 1.125rem;
+    overflow: hidden;
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    background-color: var(--color-background);
+  }
+
+  .popsy-comparison__table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .popsy-comparison__table th,
+  .popsy-comparison__table td {
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10));
+    vertical-align: middle;
+  }
+
+  .popsy-comparison__table tbody tr:last-child th,
+  .popsy-comparison__table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .popsy-comparison__col-feature {
+    width: 48%;
+    text-align: left;
+  }
+
+  .popsy-comparison__col-us {
+    width: 26%;
+    text-align: center;
+    background-color: var(--popsy-cmp-accent, #7c3aed);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.9375rem;
+  }
+
+  .popsy-comparison__col-them {
+    width: 26%;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-75));
+  }
+
+  .popsy-comparison__feature {
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .popsy-comparison__cell {
+    text-align: center;
+  }
+
+  .popsy-comparison__cell--us {
+    background-color: var(--popsy-cmp-tint, #f3e8ff);
+  }
+
+  .popsy-comparison__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+  }
+
+  .popsy-comparison__icon--yes {
+    background-color: #136f4a;
+    color: #ffffff;
+  }
+
+  .popsy-comparison__icon--muted-yes {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-60));
+  }
+
+  .popsy-comparison__icon--no {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-40));
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.popsy_comparison",
+  "blocks": [
+    {
+      "type": "row",
+      "name": "t:names.popsy_comparison_row",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "feature",
+          "label": "t:settings.popsy_feature",
+          "default": "Característica destacada"
+        },
+        {
+          "type": "checkbox",
+          "id": "brand_has",
+          "label": "t:settings.popsy_brand_has",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "competitor_has",
+          "label": "t:settings.popsy_competitor_has",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "¿Por qué elegir Popsy-3D?"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:settings.popsy_subheading",
+      "default": "No son marcadores comunes: compara la experiencia real."
+    },
+    {
+      "type": "text",
+      "id": "brand_label",
+      "label": "t:settings.popsy_brand_label",
+      "default": "Popsy-3D"
+    },
+    {
+      "type": "text",
+      "id": "competitor_label",
+      "label": "t:settings.popsy_competitor_label",
+      "default": "Otros"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "page-width",
+          "label": "t:options.page"
+        },
+        {
+          "value": "full-width",
+          "label": "t:options.full"
+        }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "t:settings.popsy_accent_color",
+      "default": "#7C3AED"
+    },
+    {
+      "type": "color",
+      "id": "highlight_tint",
+      "label": "t:settings.popsy_highlight_tint",
+      "default": "#F3E8FF"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.popsy_comparison",
+      "blocks": [
+        {
+          "type": "row",
+          "settings": {
+            "feature": "Efecto 3D real al aplicar calor",
+            "brand_has": true,
+            "competitor_has": false
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature": "Textura suave y esponjosa al tacto",
+            "brand_has": true,
+            "competitor_has": false
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature": "Colores vibrantes seguros y no tóxicos",
+            "brand_has": true,
+            "competitor_has": true
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "feature": "Caja lista para regalar",
+            "brand_has": true,
+            "competitor_has": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
