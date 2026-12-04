@@ -448,7 +448,7 @@
                 "divider_color": "",
                 "type_preset": "h6",
                 "background_color": "",
-                "text_color": "#59187F",
+                "text_color": "#59187f",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -604,7 +604,7 @@
         "limit_details_width": false,
         "gap": 40,
         "enable_sticky_add_to_cart": true,
-        "background_color": "#F5F0FF",
+        "background_color": "#f5f0ff",
         "padding-block-start": 24,
         "padding-block-end": 40
       }
@@ -682,6 +682,7 @@
         "eyebrow": "Fácil y mágico",
         "heading": "Crea arte en 3D en 3 simples pasos",
         "subheading": "Sin complicaciones ni pantallas: solo dibuja, aplica calor suave y disfruta el resultado.",
+        "image": "shopify://shop_images/WhatsApp_Image_2026-12-04_at_2.41.38_PM.jpg",
         "media_position": "right",
         "section_width": "page-width",
         "background_color": "#faf7ff",
@@ -698,6 +699,7 @@
           "static": true,
           "settings": {
             "media_type": "image",
+            "image": "shopify://shop_images/WhatsApp_Image_2026-12-04_at_2.41.39_PM.jpg",
             "link": "",
             "video_loop": true,
             "video_autoplay": false,
