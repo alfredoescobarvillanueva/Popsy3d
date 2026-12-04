@@ -788,6 +788,8 @@
     "popsy_average_score": "Average score",
     "popsy_review_count": "Review count text",
     "popsy_card_background": "Card background",
+    "popsy_show_quantity": "Show quantity selector",
+    "popsy_show_accelerated_checkout": "Show dynamic checkout button",
     "accordion": "Accordion",
     "account": "Account",
     "actions_display_style": "Menu style",

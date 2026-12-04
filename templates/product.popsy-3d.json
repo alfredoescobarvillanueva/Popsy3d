@@ -227,6 +227,8 @@
                 "stacking": true,
                 "show_pickup_availability": false,
                 "gift_card_form": false,
+                "show_quantity_selector": false,
+                "show_accelerated_checkout": false,
                 "padding-block-start": 4,
                 "padding-block-end": 0
               },
@@ -240,7 +242,10 @@
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
-                    "style_class": "button"
+                    "style_class": "button-custom",
+                    "custom_button_background": "#FFA41C",
+                    "custom_button_text": "#FFFFFF",
+                    "custom_button_border": "#FFA41C"
                   }
                 },
                 "accelerated-checkout": {
