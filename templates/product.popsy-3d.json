@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "popsy_countdown": {
@@ -69,9 +78,9 @@
       ],
       "settings": {
         "movement_direction": "normal",
-        "gap_between_elements": 32,
         "padding-block-start": 10,
-        "padding-block-end": 10
+        "padding-block-end": 10,
+        "gap_between_elements": 32
       }
     },
     "main": {
@@ -324,7 +333,6 @@
           ]
         }
       },
-      "block_order": [],
       "settings": {
         "content_width": "content-center-aligned",
         "desktop_media_position": "left",
@@ -428,7 +436,6 @@
           "type": "_content-without-appearance",
           "static": true,
           "settings": {
-            "content_direction": "column",
             "horizontal_alignment_flex_direction_column": "flex-start",
             "vertical_alignment_flex_direction_column": "center",
             "gap": 16
