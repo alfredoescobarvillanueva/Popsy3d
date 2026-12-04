@@ -352,6 +352,27 @@
     }
   }
 
+  .menu-list__link-title {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .menu-list__link:hover .menu-list__link-title,
+  .menu-list__link:focus-visible .menu-list__link-title {
+    background-color: rgb(124 58 237 / 0.09);
+    color: #7c3aed;
+  }
+
+  .menu-list__link--active .menu-list__link-title,
+  .menu-list__link[aria-current='page'] .menu-list__link-title {
+    background-color: rgb(124 58 237 / 0.14);
+    color: #7c3aed;
+    font-weight: 700;
+  }
+
   /* Wraps a top-level link and its disclosure button. Positioned so the
      absolutely-positioned button can sit in the gap after the link without
      affecting the top-bar layout. */
