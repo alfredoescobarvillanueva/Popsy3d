@@ -226,7 +226,7 @@
                 "product_title": {
                   "type": "text",
                   "settings": {
-                    "text": "<h1>Popcorn Pens</h1>",
+                    "text": "<h1>Rotuladores 3D</h1>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
