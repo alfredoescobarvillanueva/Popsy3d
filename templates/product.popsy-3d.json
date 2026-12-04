@@ -502,7 +502,7 @@
                 "row_shipping": {
                   "type": "_accordion-row",
                   "settings": {
-                    "heading": "Envíos y tiempos de entrega",
+                    "heading": "Pagar de forma segura",
                     "open_by_default": false,
                     "icon": "none",
                     "width": 20
@@ -511,7 +511,7 @@
                     "text_shipping": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Procesamos tu pedido en 24–48 horas hábiles con número de seguimiento enviado a tu correo.</p>",
+                        "text": "<p>Paga cómodamente con tu método de pago preferido. Todos los pagos están cifrados con SSL &nbsp;– &nbsp;tus datos están seguros con nosotros.<br/><br/><br/><br/><br/><br/></p>",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
