@@ -357,6 +357,55 @@
         "padding-block-end": 56
       }
     },
+    "popsy_reviews": {
+      "type": "popsy-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "verified": true,
+            "title": "El mejor regalo sin pantallas",
+            "quote": "Pasaron toda la tarde creando tarjetas en 3D. Muy fácil de usar y cero desorden.",
+            "author": "Camila R."
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "verified": true,
+            "title": "Efecto 3D real",
+            "quote": "Pensé que era exageración del video, pero al pasar el secador se infla al instante.",
+            "author": "Diego P."
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "verified": true,
+            "title": "Pedí el pack de 2 y fue un acierto",
+            "quote": "Llegó rápido, bien empaquetado y listo para regalar. Volveré a pedir.",
+            "author": "Sofía L."
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "heading": "Lo que dicen nuestros clientes",
+        "average_score": "4.9 / 5",
+        "review_count_label": "Basado en +500 pedidos verificados",
+        "section_width": "page-width",
+        "card_background": "#F3E8FF",
+        "padding-block-start": 48,
+        "padding-block-end": 56
+      }
+    },
     "popsy_newsletter": {
       "type": "section",
       "blocks": {
@@ -484,6 +533,7 @@
     "product_list_fa6P9H",
     "popsy_bento",
     "popsy_use_cases",
+    "popsy_reviews",
     "popsy_newsletter"
   ]
 }

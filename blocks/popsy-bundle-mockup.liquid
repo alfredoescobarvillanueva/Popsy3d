@@ -1,0 +1,438 @@
+{% doc %}
+  Visual-only 3-pack bundle selector mockup that highlights the selected pack and switches the main product photo.
+{% enddoc %}
+
+<script
+  src="{{ 'popsy-bundle-mockup.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+{% assign block_settings = block.settings %}
+
+<popsy-bundle-mockup
+  class="popsy-bundle"
+  style="
+    --popsy-bundle-accent: {{ block_settings.accent_color }};
+    --popsy-bundle-badge: {{ block_settings.badge_color }};
+    --popsy-bundle-savings: {{ block_settings.savings_color }};
+  "
+  {{ block.shopify_attributes }}
+>
+  {% if block_settings.heading != blank %}
+    <p class="popsy-bundle__heading">{{ block_settings.heading | escape }}</p>
+  {% endif %}
+
+  <div class="popsy-bundle__list" role="radiogroup" aria-label="{{ block_settings.heading | escape }}">
+    {% for i in (1..3) %}
+      {% liquid
+        assign enabled_key = 'pack_' | append: i | append: '_enabled'
+        assign title_key = 'pack_' | append: i | append: '_title'
+        assign subtitle_key = 'pack_' | append: i | append: '_subtitle'
+        assign badge_key = 'pack_' | append: i | append: '_badge'
+        assign price_key = 'pack_' | append: i | append: '_price'
+        assign compare_key = 'pack_' | append: i | append: '_compare_price'
+        assign savings_key = 'pack_' | append: i | append: '_savings'
+        assign image_key = 'pack_' | append: i | append: '_image'
+        assign slide_key = 'pack_' | append: i | append: '_slide_index'
+
+        assign is_enabled = block_settings[enabled_key]
+        assign pack_title = block_settings[title_key]
+        assign pack_subtitle = block_settings[subtitle_key]
+        assign pack_badge = block_settings[badge_key]
+        assign pack_price = block_settings[price_key]
+        assign pack_compare = block_settings[compare_key]
+        assign pack_savings = block_settings[savings_key]
+        assign pack_image = block_settings[image_key]
+        assign pack_slide = block_settings[slide_key]
+        assign is_default = false
+        assign default_pack_num = block_settings.default_pack | plus: 0
+        if default_pack_num == i
+          assign is_default = true
+        endif
+      %}
+
+      {% if is_enabled %}
+        <label
+          class="popsy-bundle__card{% if is_default %} is-selected{% endif %}"
+          data-slide-index="{{ pack_slide }}"
+          {% if pack_image != blank %}
+            data-image-src="{{ pack_image | image_url: width: 1200 }}"
+          {% endif %}
+        >
+          {% if pack_badge != blank %}
+            <span class="popsy-bundle__badge">{{ pack_badge | escape }}</span>
+          {% endif %}
+
+          <span class="popsy-bundle__left">
+            <input
+              type="radio"
+              name="popsy_bundle_{{ block.id }}"
+              value="{{ i }}"
+              class="popsy-bundle__radio"
+              {% if is_default %}checked{% endif %}
+            >
+            <span class="popsy-bundle__info">
+              <strong class="popsy-bundle__title">{{ pack_title | escape }}</strong>
+              {% if pack_subtitle != blank %}
+                <span class="popsy-bundle__subtitle">{{ pack_subtitle | escape }}</span>
+              {% endif %}
+            </span>
+          </span>
+
+          <span class="popsy-bundle__right">
+            {% if pack_price != blank %}
+              <strong class="popsy-bundle__price">{{ pack_price | escape }}</strong>
+            {% endif %}
+            {% if pack_compare != blank %}
+              <s class="popsy-bundle__compare">{{ pack_compare | escape }}</s>
+            {% endif %}
+            {% if pack_savings != blank %}
+              <span class="popsy-bundle__savings">{{ pack_savings | escape }}</span>
+            {% endif %}
+          </span>
+        </label>
+      {% endif %}
+    {% endfor %}
+  </div>
+</popsy-bundle-mockup>
+
+{% stylesheet %}
+  .popsy-bundle {
+    display: block;
+    width: 100%;
+  }
+
+  .popsy-bundle__heading {
+    margin: 0 0 0.625rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  .popsy-bundle__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .popsy-bundle__card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: 0.875rem;
+    border: 1.5px solid rgb(var(--color-foreground-rgb) / var(--opacity-15));
+    background-color: var(--color-background);
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .popsy-bundle__card.is-selected {
+    border-color: var(--popsy-bundle-accent, #7c3aed);
+    box-shadow: 0 0 0 3px rgb(124 58 237 / 0.12);
+  }
+
+  .popsy-bundle__badge {
+    position: absolute;
+    top: -0.625rem;
+    right: 0.875rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background-color: var(--popsy-bundle-badge, #7c3aed);
+    color: #ffffff;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .popsy-bundle__left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .popsy-bundle__radio {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    accent-color: var(--popsy-bundle-accent, #7c3aed);
+    cursor: pointer;
+  }
+
+  .popsy-bundle__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .popsy-bundle__title {
+    font-size: 0.9375rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .popsy-bundle__subtitle {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-70));
+  }
+
+  .popsy-bundle__right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.05rem;
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .popsy-bundle__price {
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .popsy-bundle__compare {
+    font-size: 0.75rem;
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-55));
+  }
+
+  .popsy-bundle__savings {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--popsy-bundle-savings, #136f4a);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.popsy_bundle_mockup",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Elige tu paquete"
+    },
+    {
+      "type": "select",
+      "id": "default_pack",
+      "label": "t:settings.popsy_default_pack",
+      "options": [
+        { "value": "1", "label": "Pack 1" },
+        { "value": "2", "label": "Pack 2" },
+        { "value": "3", "label": "Pack 3" }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "t:settings.popsy_accent_color",
+      "default": "#7C3AED"
+    },
+    {
+      "type": "color",
+      "id": "badge_color",
+      "label": "t:settings.popsy_badge_color",
+      "default": "#7C3AED"
+    },
+    {
+      "type": "color",
+      "id": "savings_color",
+      "label": "t:settings.popsy_savings_color",
+      "default": "#136F4A"
+    },
+    {
+      "type": "header",
+      "content": "Pack 1"
+    },
+    {
+      "type": "checkbox",
+      "id": "pack_1_enabled",
+      "label": "t:settings.popsy_pack_enabled",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "pack_1_title",
+      "label": "t:settings.heading",
+      "default": "1 Pack"
+    },
+    {
+      "type": "text",
+      "id": "pack_1_subtitle",
+      "label": "t:settings.popsy_subheading",
+      "default": "12 rotuladores 3D"
+    },
+    {
+      "type": "text",
+      "id": "pack_1_badge",
+      "label": "t:settings.popsy_badge_text"
+    },
+    {
+      "type": "text",
+      "id": "pack_1_price",
+      "label": "t:settings.popsy_price",
+      "default": "S/ 115.00"
+    },
+    {
+      "type": "text",
+      "id": "pack_1_compare_price",
+      "label": "t:settings.popsy_compare_price",
+      "default": "S/ 229.00"
+    },
+    {
+      "type": "text",
+      "id": "pack_1_savings",
+      "label": "t:settings.popsy_savings",
+      "default": "Ahorra S/ 114.00"
+    },
+    {
+      "type": "image_picker",
+      "id": "pack_1_image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "range",
+      "id": "pack_1_slide_index",
+      "label": "t:settings.popsy_slide_index",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "header",
+      "content": "Pack 2"
+    },
+    {
+      "type": "checkbox",
+      "id": "pack_2_enabled",
+      "label": "t:settings.popsy_pack_enabled",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "pack_2_title",
+      "label": "t:settings.heading",
+      "default": "2 Packs"
+    },
+    {
+      "type": "text",
+      "id": "pack_2_subtitle",
+      "label": "t:settings.popsy_subheading",
+      "default": "Uno para regalar, uno para ti"
+    },
+    {
+      "type": "text",
+      "id": "pack_2_badge",
+      "label": "t:settings.popsy_badge_text",
+      "default": "Más popular"
+    },
+    {
+      "type": "text",
+      "id": "pack_2_price",
+      "label": "t:settings.popsy_price",
+      "default": "S/ 190.00"
+    },
+    {
+      "type": "text",
+      "id": "pack_2_compare_price",
+      "label": "t:settings.popsy_compare_price",
+      "default": "S/ 458.00"
+    },
+    {
+      "type": "text",
+      "id": "pack_2_savings",
+      "label": "t:settings.popsy_savings",
+      "default": "Ahorra S/ 268.00"
+    },
+    {
+      "type": "image_picker",
+      "id": "pack_2_image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "range",
+      "id": "pack_2_slide_index",
+      "label": "t:settings.popsy_slide_index",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "Pack 3"
+    },
+    {
+      "type": "checkbox",
+      "id": "pack_3_enabled",
+      "label": "t:settings.popsy_pack_enabled",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "pack_3_title",
+      "label": "t:settings.heading",
+      "default": "3 Packs"
+    },
+    {
+      "type": "text",
+      "id": "pack_3_subtitle",
+      "label": "t:settings.popsy_subheading",
+      "default": "Ideal para familia o fiestas"
+    },
+    {
+      "type": "text",
+      "id": "pack_3_badge",
+      "label": "t:settings.popsy_badge_text",
+      "default": "Mejor valor"
+    },
+    {
+      "type": "text",
+      "id": "pack_3_price",
+      "label": "t:settings.popsy_price",
+      "default": "S/ 248.00"
+    },
+    {
+      "type": "text",
+      "id": "pack_3_compare_price",
+      "label": "t:settings.popsy_compare_price",
+      "default": "S/ 687.00"
+    },
+    {
+      "type": "text",
+      "id": "pack_3_savings",
+      "label": "t:settings.popsy_savings",
+      "default": "Ahorra S/ 439.00"
+    },
+    {
+      "type": "image_picker",
+      "id": "pack_3_image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "range",
+      "id": "pack_3_slide_index",
+      "label": "t:settings.popsy_slide_index",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.popsy_bundle_mockup"
+    }
+  ]
+}
+{% endschema %}

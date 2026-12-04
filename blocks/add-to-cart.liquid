@@ -12,6 +12,10 @@
   assign scoped_class = block.settings.style_class | append: '--' | append: block.id
   assign class = 'add-to-cart-button ' | append: block.settings.style_class | append: ' ' | append: scoped_class
   assign id = 'BuyButtons-ProductSubmitButton-' | append: block.id
+  assign effective_add_to_cart_text = add_to_cart_text
+  if can_add_to_cart and block.settings.custom_label != blank
+    assign effective_add_to_cart_text = block.settings.custom_label
+  endif
 %}
 {% render 'button-custom-styles', block_settings: block.settings, block_id: block.id %}
 {% render 'add-to-cart-button-styles' %}
@@ -27,7 +31,7 @@
     can_add_to_cart: can_add_to_cart,
     show_icon: can_add_to_cart,
     product: closest.product,
-    add_to_cart_text: add_to_cart_text,
+    add_to_cart_text: effective_add_to_cart_text,
     data_testid: 'standalone-add-to-cart'
   %}
 </span>
@@ -37,6 +41,11 @@
   "name": "t:names.add_to_cart",
   "tag": null,
   "settings": [
+    {
+      "type": "text",
+      "id": "custom_label",
+      "label": "t:settings.popsy_custom_button_label"
+    },
     {
       "type": "select",
       "id": "style_class",

@@ -211,14 +211,38 @@
                 "item_4_text": "Listo para regalar"
               }
             },
-            "variant_picker": {
-              "type": "variant-picker",
+            "popsy_bundle_mockup": {
+              "type": "popsy-bundle-mockup",
               "settings": {
-                "variant_style": "buttons",
-                "show_swatches": true,
-                "alignment": "left",
-                "padding-block-start": 0,
-                "padding-block-end": 0
+                "heading": "Elige tu paquete",
+                "default_pack": "1",
+                "accent_color": "#7C3AED",
+                "badge_color": "#7C3AED",
+                "savings_color": "#136F4A",
+                "pack_1_enabled": true,
+                "pack_1_title": "1 Pack",
+                "pack_1_subtitle": "12 rotuladores 3D",
+                "pack_1_badge": "",
+                "pack_1_price": "S/ 115.00",
+                "pack_1_compare_price": "S/ 229.00",
+                "pack_1_savings": "Ahorra S/ 114.00",
+                "pack_1_slide_index": 1,
+                "pack_2_enabled": true,
+                "pack_2_title": "2 Packs",
+                "pack_2_subtitle": "Uno para regalar, uno para ti",
+                "pack_2_badge": "Más popular",
+                "pack_2_price": "S/ 190.00",
+                "pack_2_compare_price": "S/ 458.00",
+                "pack_2_savings": "Ahorra S/ 268.00",
+                "pack_2_slide_index": 2,
+                "pack_3_enabled": true,
+                "pack_3_title": "3 Packs",
+                "pack_3_subtitle": "Ideal para familia o fiestas",
+                "pack_3_badge": "Mejor valor",
+                "pack_3_price": "S/ 248.00",
+                "pack_3_compare_price": "S/ 687.00",
+                "pack_3_savings": "Ahorra S/ 439.00",
+                "pack_3_slide_index": 3
               }
             },
             "buy_buttons": {
@@ -242,6 +266,7 @@
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
+                    "custom_label": "Agregar al carrito",
                     "style_class": "button-custom",
                     "custom_button_background": "#FFA41C",
                     "custom_button_text": "#FFFFFF",
@@ -330,7 +355,7 @@
             "rating_badge",
             "header_group",
             "value_props",
-            "variant_picker",
+            "popsy_bundle_mockup",
             "buy_buttons",
             "payment_icons",
             "trust_row",
