@@ -465,7 +465,7 @@
                   "settings": {
                     "heading": "Envío gratuito",
                     "open_by_default": true,
-                    "icon": "none",
+                    "icon": "truck",
                     "width": 20
                   },
                   "blocks": {
@@ -504,7 +504,7 @@
                   "settings": {
                     "heading": "Pagar de forma segura",
                     "open_by_default": false,
-                    "icon": "none",
+                    "icon": "lock",
                     "width": 20
                   },
                   "blocks": {
@@ -543,7 +543,7 @@
                   "settings": {
                     "heading": "30 dias de garantia",
                     "open_by_default": false,
-                    "icon": "none",
+                    "icon": "stopwatch",
                     "width": 20
                   },
                   "blocks": {
