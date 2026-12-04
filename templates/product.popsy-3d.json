@@ -18,9 +18,9 @@
         "end_date": "2026-12-31T23:59:59",
         "cta_label": "",
         "cta_link": "",
-        "background_color": "#2E1065",
-        "text_color": "#FFFFFF",
-        "accent_color": "#FFA41C",
+        "background_color": "#2e1065",
+        "text_color": "#ffffff",
+        "accent_color": "#ffa41c",
         "padding-block-start": 10,
         "padding-block-end": 10
       }
@@ -33,42 +33,75 @@
           "settings": {
             "text": "<p>✦ Envío rastreado a todo el país</p>",
             "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
             "type_preset": "paragraph",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
-          }
+          },
+          "blocks": {}
         },
         "text_2": {
           "type": "text",
           "settings": {
             "text": "<p>✦ Efecto 3D real al aplicar calor</p>",
             "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
             "type_preset": "paragraph",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
-          }
+          },
+          "blocks": {}
         },
         "text_3": {
           "type": "text",
           "settings": {
             "text": "<p>✦ Garantía de satisfacción 30 días</p>",
             "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
             "type_preset": "paragraph",
             "font": "var(--font-subheading--family)",
             "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
-          }
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -78,6 +111,7 @@
       ],
       "settings": {
         "movement_direction": "normal",
+        "background_color": "",
         "padding-block-start": 10,
         "padding-block-end": 10,
         "gap_between_elements": 32
@@ -91,6 +125,10 @@
           "static": true,
           "settings": {
             "media_presentation": "carousel",
+            "media_columns": "one",
+            "image_gap": 0,
+            "large_first_image": false,
+            "icons_style": "arrow",
             "slideshow_controls_style": "counter",
             "slideshow_mobile_controls_style": "dots",
             "thumbnail_position": "bottom",
@@ -125,7 +163,12 @@
             "sticky_details_desktop": true,
             "background_media": "none",
             "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
             "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 16,
             "padding-block-end": 24,
@@ -138,7 +181,8 @@
               "settings": {
                 "label": "4.9/5 | +500 clientes felices",
                 "anchor_link": "#popsy-reviews"
-              }
+              },
+              "blocks": {}
             },
             "header_group": {
               "type": "group",
@@ -146,9 +190,33 @@
                 "content_direction": "column",
                 "vertical_on_mobile": true,
                 "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
                 "gap": 6,
                 "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
                 "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -160,22 +228,50 @@
                   "settings": {
                     "text": "<h1>{{ closest.product.title }}</h1>",
                     "width": "100%",
+                    "max_width": "normal",
                     "alignment": "left",
                     "type_preset": "h2",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
                     "padding-block-start": 0,
-                    "padding-block-end": 0
-                  }
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
                 },
                 "tagline": {
                   "type": "text",
                   "settings": {
                     "text": "<p>Dibuja, aplica calor suave y mira cómo cobra vida en 3D.</p>",
                     "width": "100%",
+                    "max_width": "normal",
                     "alignment": "left",
                     "type_preset": "paragraph",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
                     "padding-block-start": 0,
-                    "padding-block-end": 0
-                  }
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
                 },
                 "product_price": {
                   "type": "price",
@@ -186,9 +282,18 @@
                     "type_preset": "h4",
                     "width": "100%",
                     "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "text_color": "",
                     "padding-block-start": 4,
-                    "padding-block-end": 0
-                  }
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
@@ -200,7 +305,7 @@
             "value_props": {
               "type": "popsy-value-props",
               "settings": {
-                "accent_color": "#7C3AED",
+                "accent_color": "#7c3aed",
                 "item_1_icon": "sparkles",
                 "item_1_text": "Efecto 3D real",
                 "item_2_icon": "flame",
@@ -209,16 +314,17 @@
                 "item_3_text": "Seguro y no tóxico",
                 "item_4_icon": "gift",
                 "item_4_text": "Listo para regalar"
-              }
+              },
+              "blocks": {}
             },
             "popsy_bundle_mockup": {
               "type": "popsy-bundle-mockup",
               "settings": {
                 "heading": "Elige tu paquete",
                 "default_pack": "1",
-                "accent_color": "#7C3AED",
-                "badge_color": "#7C3AED",
-                "savings_color": "#136F4A",
+                "accent_color": "#7c3aed",
+                "badge_color": "#7c3aed",
+                "savings_color": "#136f4a",
                 "pack_1_enabled": true,
                 "pack_1_title": "1 Pack",
                 "pack_1_subtitle": "12 rotuladores 3D",
@@ -243,24 +349,51 @@
                 "pack_3_compare_price": "S/ 687.00",
                 "pack_3_savings": "Ahorra S/ 439.00",
                 "pack_3_slide_index": 3
-              }
+              },
+              "blocks": {}
             },
             "buy_buttons": {
               "type": "buy-buttons",
               "settings": {
                 "stacking": true,
+                "text_color": "",
                 "show_pickup_availability": false,
+                "show_physical_stores": true,
                 "gift_card_form": false,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0,
                 "show_quantity_selector": false,
                 "show_accelerated_checkout": false,
                 "padding-block-start": 4,
-                "padding-block-end": 0
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {
                 "quantity": {
                   "type": "quantity",
                   "static": true,
-                  "settings": {}
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
                 },
                 "add-to-cart": {
                   "type": "add-to-cart",
@@ -268,15 +401,17 @@
                   "settings": {
                     "custom_label": "Agregar al carrito",
                     "style_class": "button-custom",
-                    "custom_button_background": "#FFA41C",
-                    "custom_button_text": "#FFFFFF",
-                    "custom_button_border": "#FFA41C"
-                  }
+                    "custom_button_background": "#ffa41c",
+                    "custom_button_text": "#ffffff",
+                    "custom_button_border": "#ffa41c"
+                  },
+                  "blocks": {}
                 },
                 "accelerated-checkout": {
                   "type": "accelerated-checkout",
                   "static": true,
-                  "settings": {}
+                  "settings": {},
+                  "blocks": {}
                 }
               },
               "block_order": []
@@ -287,8 +422,11 @@
                 "horizontal_alignment": "center",
                 "gap": 8,
                 "padding-block-start": 4,
-                "padding-block-end": 0
-              }
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
             },
             "trust_row": {
               "type": "popsy-trust-row",
@@ -296,30 +434,62 @@
                 "badge_1": "Envío rastreado",
                 "badge_2": "Pago 100% seguro",
                 "badge_3": "Garantía 30 días"
-              }
+              },
+              "blocks": {}
             },
             "details_accordion": {
               "type": "accordion",
               "settings": {
                 "icon": "plus",
                 "dividers": true,
+                "divider_color": "",
                 "type_preset": "h6",
+                "background_color": "",
+                "text_color": "",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
                 "padding-block-start": 8,
-                "padding-block-end": 0
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {
                 "row_included": {
                   "type": "_accordion-row",
                   "settings": {
                     "heading": "¿Qué incluye el paquete?",
-                    "open_by_default": true
+                    "open_by_default": true,
+                    "icon": "none",
+                    "width": 20
                   },
                   "blocks": {
                     "text_included": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Incluye el set completo de rotuladores 3D en caja de regalo. <em>Nota: el secador de pelo y el papel no están incluidos.</em></p>"
-                      }
+                        "text": "<p>Incluye el set completo de rotuladores 3D en caja de regalo. <em>Nota: el secador de pelo y el papel no están incluidos.</em></p>",
+                        "width": "fit-content",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "text_color": "",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
                     }
                   },
                   "block_order": [
@@ -330,14 +500,35 @@
                   "type": "_accordion-row",
                   "settings": {
                     "heading": "Envíos y tiempos de entrega",
-                    "open_by_default": false
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
                   },
                   "blocks": {
                     "text_shipping": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Procesamos tu pedido en 24–48 horas hábiles con número de seguimiento enviado a tu correo.</p>"
-                      }
+                        "text": "<p>Procesamos tu pedido en 24–48 horas hábiles con número de seguimiento enviado a tu correo.</p>",
+                        "width": "fit-content",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "text_color": "",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
                     }
                   },
                   "block_order": [
@@ -381,18 +572,21 @@
         "video_1": {
           "type": "video_card",
           "settings": {
+            "video": "shopify://files/videos/WhatsApp Video 2026-12-04 at 2.28.56 PM.mp4",
             "caption": "Dibuja y aplica calor"
           }
         },
         "video_2": {
           "type": "video_card",
           "settings": {
+            "video": "shopify://files/videos/WhatsApp Video 2026-12-04 at 2.28.56 PM.mp4",
             "caption": "Textura 3D al instante"
           }
         },
         "video_3": {
           "type": "video_card",
           "settings": {
+            "video": "shopify://files/videos/WhatsApp Video 2026-12-04 at 2.35.36 PM.mp4",
             "caption": "Diversión sin pantallas"
           }
         }
@@ -406,6 +600,7 @@
         "heading": "Míralo en acción",
         "subheading": "Resultados reales creados en casa en menos de 30 segundos.",
         "section_width": "page-width",
+        "background_color": "",
         "padding-block-start": 48,
         "padding-block-end": 48
       }
@@ -446,8 +641,8 @@
         "subheading": "Sin complicaciones ni pantallas: solo dibuja, aplica calor suave y disfruta el resultado.",
         "media_position": "right",
         "section_width": "page-width",
-        "background_color": "#FAF7FF",
-        "accent_color": "#7C3AED",
+        "background_color": "#faf7ff",
+        "accent_color": "#7c3aed",
         "padding-block-start": 56,
         "padding-block-end": 56
       }
@@ -459,8 +654,14 @@
           "type": "_media-without-appearance",
           "static": true,
           "settings": {
-            "media_type": "image"
-          }
+            "media_type": "image",
+            "link": "",
+            "video_loop": true,
+            "video_autoplay": false,
+            "image_position": "cover",
+            "video_position": "cover"
+          },
+          "blocks": {}
         },
         "content": {
           "type": "_content-without-appearance",
@@ -475,15 +676,51 @@
               "type": "text",
               "settings": {
                 "text": "<h2>Diversión creativa lejos de las pantallas</h2>",
-                "type_preset": "h2"
-              }
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h2",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
             },
             "story_body": {
               "type": "text",
               "settings": {
                 "text": "<p>Ideal para tardes en familia, proyectos escolares o regalos originales. Estimula la imaginación con una experiencia táctil única que sorprende a niños y adultos.</p>",
-                "type_preset": "paragraph"
-              }
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "paragraph",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
             }
           },
           "block_order": [
@@ -497,6 +734,8 @@
         "media_width": "medium",
         "media_height": "auto",
         "section_width": "page-width",
+        "extend_media": true,
+        "background_color": "",
         "padding-block-start": 48,
         "padding-block-end": 48
       }
@@ -549,8 +788,9 @@
         "brand_label": "Popsy-3D",
         "competitor_label": "Otros",
         "section_width": "page-width",
-        "accent_color": "#7C3AED",
-        "highlight_tint": "#F3E8FF",
+        "background_color": "",
+        "accent_color": "#7c3aed",
+        "highlight_tint": "#f3e8ff",
         "padding-block-start": 56,
         "padding-block-end": 56
       }
@@ -599,7 +839,8 @@
         "average_score": "4.9 / 5",
         "review_count_label": "Basado en +500 pedidos verificados",
         "section_width": "page-width",
-        "card_background": "#F3E8FF",
+        "background_color": "",
+        "card_background": "#f3e8ff",
         "padding-block-start": 56,
         "padding-block-end": 56
       }
@@ -612,31 +853,79 @@
           "settings": {
             "text": "<h2>Preguntas frecuentes</h2>",
             "width": "100%",
+            "max_width": "normal",
             "alignment": "center",
             "type_preset": "h2",
-            "padding-block-end": 16
-          }
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 16,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         },
         "faq_accordion": {
           "type": "accordion",
           "settings": {
             "icon": "plus",
             "dividers": true,
-            "type_preset": "h5"
+            "divider_color": "",
+            "type_preset": "h5",
+            "background_color": "",
+            "text_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {
             "faq_1": {
               "type": "_accordion-row",
               "settings": {
                 "heading": "¿Cómo funciona el efecto 3D?",
-                "open_by_default": false
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
               },
               "blocks": {
                 "faq_1_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Dibuja normalmente sobre papel o cartulina y aplica aire caliente con un secador de pelo durante unos segundos. La tinta especial se expande creando un relieve suave en 3D.</p>"
-                  }
+                    "text": "<p>Dibuja normalmente sobre papel o cartulina y aplica aire caliente con un secador de pelo durante unos segundos. La tinta especial se expande creando un relieve suave en 3D.</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
@@ -647,14 +936,35 @@
               "type": "_accordion-row",
               "settings": {
                 "heading": "¿Incluye el secador de pelo?",
-                "open_by_default": false
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
               },
               "blocks": {
                 "faq_2_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>No, funciona con cualquier secador de pelo doméstico convencional que tengas en casa.</p>"
-                  }
+                    "text": "<p>No, funciona con cualquier secador de pelo doméstico convencional que tengas en casa.</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
@@ -665,14 +975,35 @@
               "type": "_accordion-row",
               "settings": {
                 "heading": "¿Es seguro para niños?",
-                "open_by_default": false
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
               },
               "blocks": {
                 "faq_3_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Sí, la tinta es no tóxica. Recomendamos la supervisión de un adulto al momento de usar el secador de pelo.</p>"
-                  }
+                    "text": "<p>Sí, la tinta es no tóxica. Recomendamos la supervisión de un adulto al momento de usar el secador de pelo.</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
@@ -683,14 +1014,35 @@
               "type": "_accordion-row",
               "settings": {
                 "heading": "¿Cuánto tarda el envío?",
-                "open_by_default": false
+                "open_by_default": false,
+                "icon": "none",
+                "width": 20
               },
               "blocks": {
                 "faq_4_text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Los pedidos se despachan en 24–48 horas hábiles y recibirás tu código de rastreo por correo electrónico.</p>"
-                  }
+                    "text": "<p>Los pedidos se despachan en 24–48 horas hábiles y recibirás tu código de rastreo por correo electrónico.</p>",
+                    "width": "fit-content",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
@@ -712,8 +1064,29 @@
       ],
       "settings": {
         "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
         "gap": 16,
         "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
         "padding-block-start": 48,
         "padding-block-end": 64
       }
