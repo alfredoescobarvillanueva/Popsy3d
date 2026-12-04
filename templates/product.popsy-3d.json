@@ -522,7 +522,7 @@
                         "letter_spacing": "normal",
                         "case": "none",
                         "wrap": "pretty",
-                        "text_color": "",
+                        "text_color": "{{ settings.color_palette.foreground }}",
                         "background": false,
                         "background_color": "#00000026",
                         "corner_radius": 0,
@@ -537,11 +537,51 @@
                   "block_order": [
                     "text_shipping"
                   ]
+                },
+                "accordion_row_mbUHXA": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "30 dias de garantia",
+                    "open_by_default": false,
+                    "icon": "none",
+                    "width": 20
+                  },
+                  "blocks": {
+                    "text_dXKY9z": {
+                      "type": "text",
+                      "settings": {
+                        "text": "<p>¿Tu artículo llegó dañado o defectuoso? Contáctanos para obtener un reemplazo o un reembolso. Además, tienes 30 días de garantía de devolución de dinero<br/><br/></p>",
+                        "width": "fit-content",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "text_color": "{{ settings.color_palette.foreground }}",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text_dXKY9z"
+                  ]
                 }
               },
               "block_order": [
                 "row_included",
-                "row_shipping"
+                "row_shipping",
+                "accordion_row_mbUHXA"
               ]
             }
           },
