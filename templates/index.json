@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "popsy_home_hero": {
@@ -11,12 +20,13 @@
         "secondary_label": "Ver favoritos",
         "secondary_link": "#shopify-section-template--product_list_fa6P9H",
         "proof_text": "4.9/5 · +500 familias felices",
-        "floating_badge": "Efecto puff en segundos",
-        "floating_sub": "Colores seguros y no tóxicos",
+        "image": "shopify://shop_images/498816e8-be07-4383-ab1a-4e3b25ed579c.jpg",
+        "floating_badge": "",
+        "floating_sub": "",
         "section_width": "page-width",
-        "background_color": "#FAF7FF",
-        "accent_color": "#7C3AED",
-        "cta_color": "#FFA41C",
+        "background_color": "#faf7ff",
+        "accent_color": "#7c3aed",
+        "cta_color": "#ffa41c",
         "padding-block-start": 48,
         "padding-block-end": 48
       }
@@ -27,25 +37,33 @@
         "cat_1": {
           "type": "category",
           "settings": {
-            "title": "Sets 3D Puff"
+            "collection": "",
+            "title": "Sets 3D Puff",
+            "link": ""
           }
         },
         "cat_2": {
           "type": "category",
           "settings": {
-            "title": "Packs para Regalo"
+            "collection": "",
+            "title": "Packs para Regalo",
+            "link": ""
           }
         },
         "cat_3": {
           "type": "category",
           "settings": {
-            "title": "Kits Familiares"
+            "collection": "",
+            "title": "Kits Familiares",
+            "link": ""
           }
         },
         "cat_4": {
           "type": "category",
           "settings": {
-            "title": "Novedades"
+            "collection": "",
+            "title": "Novedades",
+            "link": ""
           }
         }
       },
@@ -61,7 +79,8 @@
         "view_all_label": "Ver catálogo",
         "view_all_link": "shopify://collections/all",
         "section_width": "page-width",
-        "accent_color": "#7C3AED",
+        "background_color": "",
+        "accent_color": "#7c3aed",
         "padding-block-start": 48,
         "padding-block-end": 48
       }
@@ -90,7 +109,12 @@
             "custom_height": 100,
             "background_media": "none",
             "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
             "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
@@ -107,8 +131,20 @@
                 "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "h3",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
                 "padding-block-start": 0,
-                "padding-block-end": 0
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
             },
@@ -119,7 +155,14 @@
                 "label": "Ver todo",
                 "open_in_new_tab": false,
                 "style_class": "link",
-                "width": "fit-content"
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
               },
               "blocks": {}
             }
@@ -137,9 +180,14 @@
             "product_card_gap": 8,
             "background_color": "",
             "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
             "border_radius": 12,
             "padding-block-start": 0,
-            "padding-block-end": 8
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
           },
           "blocks": {
             "product_card_gallery_677WP3": {
@@ -148,7 +196,14 @@
               "settings": {
                 "image_ratio": "1",
                 "border": "none",
-                "border_radius": 12
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 12,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
             },
@@ -157,9 +212,23 @@
               "name": "t:names.product_title",
               "settings": {
                 "width": "100%",
+                "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "h6",
-                "padding-block-start": 4
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
             },
@@ -172,7 +241,17 @@
                 "show_tax_info": false,
                 "type_preset": "paragraph",
                 "width": "100%",
-                "alignment": "left"
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "text_color": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
               },
               "blocks": {}
             }
@@ -220,9 +299,10 @@
         "card_2_title": "Empaque de estudio creativo",
         "card_2_text": "Presentación cuidada con envío rastreado y garantía de 30 días.",
         "section_width": "page-width",
-        "accent_color": "#7C3AED",
-        "surface_color": "#F3E8FF",
-        "dark_card_color": "#2E1065",
+        "background_color": "",
+        "accent_color": "#7c3aed",
+        "surface_color": "#f3e8ff",
+        "dark_card_color": "#2e1065",
         "padding-block-start": 48,
         "padding-block-end": 48
       }
@@ -235,7 +315,9 @@
           "settings": {
             "tag": "Sin pantallas",
             "title": "Juego creativo en familia",
-            "description": "Fomenta la imaginación y la motricidad fina con resultados que sorprenden al instante."
+            "description": "Fomenta la imaginación y la motricidad fina con resultados que sorprenden al instante.",
+            "link_label": "",
+            "link": ""
           }
         },
         "uc_2": {
@@ -243,7 +325,9 @@
           "settings": {
             "tag": "Regalo perfecto",
             "title": "Cumpleaños y ocasiones especiales",
-            "description": "Empaque listo para regalar que encanta tanto a niños como a jóvenes artistas."
+            "description": "Empaque listo para regalar que encanta tanto a niños como a jóvenes artistas.",
+            "link_label": "",
+            "link": ""
           }
         },
         "uc_3": {
@@ -251,7 +335,9 @@
           "settings": {
             "tag": "Proyectos DIY",
             "title": "Tarjetas, cuadernos y arte 3D",
-            "description": "Personaliza portadas, invitaciones y láminas con textura esponjosa única."
+            "description": "Personaliza portadas, invitaciones y láminas con textura esponjosa única.",
+            "link_label": "",
+            "link": ""
           }
         }
       },
@@ -265,8 +351,8 @@
         "heading": "Un estudio de arte 3D en casa",
         "subheading": "Perfecto para regalar, decorar tarjetas o compartir momentos en familia.",
         "section_width": "page-width",
-        "background_color": "#FAF7FF",
-        "accent_color": "#7C3AED",
+        "background_color": "#faf7ff",
+        "accent_color": "#7c3aed",
         "padding-block-start": 56,
         "padding-block-end": 56
       }
@@ -279,33 +365,82 @@
           "settings": {
             "text": "<h2>Únete al Club Popsy-3D</h2>",
             "width": "100%",
+            "max_width": "normal",
             "alignment": "center",
             "type_preset": "h2",
-            "text_color": "#FFFFFF"
-          }
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#ffffff",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         },
         "club_sub": {
           "type": "text",
           "settings": {
             "text": "<p>Recibe ideas de manualidades 3D, nuevos colores y lanzamientos antes que nadie.</p>",
             "width": "100%",
+            "max_width": "normal",
             "alignment": "center",
             "type_preset": "paragraph",
-            "text_color": "#FFFFFF",
-            "padding-block-end": 8
-          }
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "#ffffff",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         },
         "club_signup": {
           "type": "email-signup",
           "settings": {
             "width": "custom",
             "custom_width": 60,
-            "integrated_button": true,
+            "heading": "",
+            "heading_text_color": "",
+            "heading_preset": "h3",
+            "border_style": "all",
+            "input_style": "default",
+            "border_width": 1,
+            "border_radius": 100,
+            "input_background_color": "",
+            "input_text_color": "",
+            "input_border_color": "",
+            "input_type_preset": "paragraph",
             "style_class": "button-custom",
-            "custom_button_background": "#FFA41C",
-            "custom_button_text": "#FFFFFF",
-            "custom_button_border": "#FFA41C"
-          }
+            "custom_button_background": "#ffa41c",
+            "custom_button_text": "#ffffff",
+            "custom_button_border": "#ffa41c",
+            "link_text_color": "",
+            "display_type": "text",
+            "label": "Sign up",
+            "integrated_button": true,
+            "button_type_preset": "paragraph",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
         }
       },
       "block_order": [
@@ -315,10 +450,29 @@
       ],
       "settings": {
         "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
         "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
         "gap": 12,
         "section_width": "page-width",
-        "background_color": "#2E1065",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "#2e1065",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
         "padding-block-start": 56,
         "padding-block-end": 56
       }
