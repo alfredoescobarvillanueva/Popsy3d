@@ -472,7 +472,7 @@
                     "text_included": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Todos los pedidos se envían de forma gratuita y asegurada. Preparamos cada pedido cuidadosamente en un plazo de 1 a 3 días laborables para que todo quede embalado de forma segura y listo para su envío.</p><p>Una vez enviado, el plazo de entrega suele ser de 5 a 8 días laborables. Recibirás el número de seguimiento por correo electrónico.<br/><br/><br/><br/><br/><br/><br/><br/></p>",
+                        "text": "<p>Todos los pedidos se envían de forma gratuita y asegurada. Preparamos cada pedido cuidadosamente en un plazo de 1 a 3 días laborables para que todo quede embalado de forma segura y listo para su envío.</p><p>Una vez enviado, el plazo de entrega suele ser de 5 a 8 días laborables. Recibirás el número de seguimiento por correo electrónico.</p>",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
@@ -511,7 +511,7 @@
                     "text_shipping": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>Paga cómodamente con tu método de pago preferido. Todos los pagos están cifrados con SSL &nbsp;– &nbsp;tus datos están seguros con nosotros.<br/><br/><br/><br/><br/><br/></p>",
+                        "text": "<p>Paga cómodamente con tu método de pago preferido. Todos los pagos están cifrados con SSL &nbsp;– &nbsp;tus datos están seguros con nosotros.</p>",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
@@ -550,7 +550,7 @@
                     "text_dXKY9z": {
                       "type": "text",
                       "settings": {
-                        "text": "<p>¿Tu artículo llegó dañado o defectuoso? Contáctanos para obtener un reemplazo o un reembolso. Además, tienes 30 días de garantía de devolución de dinero<br/><br/></p>",
+                        "text": "<p>¿Tu artículo llegó dañado o defectuoso? Contáctanos para obtener un reemplazo o un reembolso. Además, tienes 30 días de garantía de devolución de dinero</p>",
                         "width": "fit-content",
                         "max_width": "normal",
                         "alignment": "left",
