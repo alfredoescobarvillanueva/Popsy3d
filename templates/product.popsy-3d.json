@@ -311,7 +311,7 @@
                 "badge_color": "#7c3aed",
                 "savings_color": "#136f4a",
                 "pack_1_enabled": true,
-                "pack_1_title": "1 pack - Pack 6 Rotuladores 3D",
+                "pack_1_title": "Pack 6 Rotuladores 3D",
                 "pack_1_subtitle": "6 rotuladores  3D",
                 "pack_1_badge": "",
                 "pack_1_price": "24.95€",
@@ -320,7 +320,7 @@
                 "pack_1_image": "shopify://shop_images/4fead132-6262-4f8b-820c-70c4d26e2f69.jpg",
                 "pack_1_slide_index": 1,
                 "pack_2_enabled": true,
-                "pack_2_title": "2 pack - Pack 12 Rotuladores 3D",
+                "pack_2_title": "Pack 12 Rotuladores 3D",
                 "pack_2_subtitle": "Uno para regalar, uno para ti",
                 "pack_2_badge": "Más popular",
                 "pack_2_price": "29.95€",
@@ -329,7 +329,7 @@
                 "pack_2_image": "shopify://shop_images/87e3cbcf-9084-4620-b64b-8a686d211da5.jpg",
                 "pack_2_slide_index": 2,
                 "pack_3_enabled": true,
-                "pack_3_title": "3 pack - Pack 24 Rotuladores 3D",
+                "pack_3_title": "Pack 24 Rotuladores 3D",
                 "pack_3_subtitle": "Ideal para familia o fiestas",
                 "pack_3_badge": "Mejor valor",
                 "pack_3_price": "49.95€",
@@ -582,7 +582,7 @@
         "video_2": {
           "type": "video_card",
           "settings": {
-            "video": "shopify://files/videos/WhatsApp Video 2026-12-04 at 2.28.56 PM.mp4",
+            "video": "shopify://files/videos/WhatsApp Video 2026-12-04 at 2.29.25 PM.mp4",
             "caption": "Textura 3D al instante"
           }
         },
