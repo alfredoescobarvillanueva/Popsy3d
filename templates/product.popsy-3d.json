@@ -302,21 +302,6 @@
                 "product_price"
               ]
             },
-            "value_props": {
-              "type": "popsy-value-props",
-              "settings": {
-                "accent_color": "#7c3aed",
-                "item_1_icon": "sparkles",
-                "item_1_text": "Efecto 3D real",
-                "item_2_icon": "flame",
-                "item_2_text": "Solo aplica calor",
-                "item_3_icon": "check",
-                "item_3_text": "Seguro y no tóxico",
-                "item_4_icon": "gift",
-                "item_4_text": "Listo para regalar"
-              },
-              "blocks": {}
-            },
             "popsy_bundle_mockup": {
               "type": "popsy-bundle-mockup",
               "settings": {
@@ -352,6 +337,21 @@
                 "pack_3_savings": "Ahorra S/ 439.00",
                 "pack_3_image": "shopify://shop_images/f54e903e-3f8a-4e06-945b-e0de476bac75.jpg",
                 "pack_3_slide_index": 3
+              },
+              "blocks": {}
+            },
+            "value_props": {
+              "type": "popsy-value-props",
+              "settings": {
+                "accent_color": "#7c3aed",
+                "item_1_icon": "sparkles",
+                "item_1_text": "Efecto 3D real",
+                "item_2_icon": "flame",
+                "item_2_text": "Solo aplica calor",
+                "item_3_icon": "check",
+                "item_3_text": "Seguro y no tóxico",
+                "item_4_icon": "gift",
+                "item_4_text": "Listo para regalar"
               },
               "blocks": {}
             },
@@ -548,8 +548,8 @@
           "block_order": [
             "rating_badge",
             "header_group",
-            "value_props",
             "popsy_bundle_mockup",
+            "value_props",
             "buy_buttons",
             "payment_icons",
             "trust_row",
