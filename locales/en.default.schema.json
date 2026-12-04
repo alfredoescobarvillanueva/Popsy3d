@@ -255,6 +255,9 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
+    "popsy_home_hero": "Popsy-3D: Home split hero",
+    "popsy_home_collections": "Popsy-3D: Category grid",
+    "popsy_home_category": "Category card",
     "popsy_pillars": "Popsy-3D: Brand pillars",
     "popsy_pillar": "Pillar",
     "popsy_use_cases": "Popsy-3D: Creative use cases",
@@ -773,6 +776,12 @@
     "below_media": "Below media"
   },
   "settings": {
+    "popsy_primary_cta": "Primary button label",
+    "popsy_secondary_cta": "Secondary button label",
+    "popsy_secondary_link": "Secondary button link",
+    "popsy_floating_title": "Floating badge title",
+    "popsy_floating_sub": "Floating badge subtitle",
+    "popsy_cta_color": "Button color",
     "popsy_badge_text": "Badge text",
     "popsy_link_text": "Link text",
     "popsy_description": "Description",

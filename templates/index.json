@@ -1,103 +1,24 @@
 {
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
-      "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
-          "settings": {
-            "text": "<h1>Arte que cobra vida en 3D</h1>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h1",
-            "font": "var(--font-heading--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "#FFFFFF",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "text_sub_popsy": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Dibuja sobre papel, aplica calor suave y transforma cada trazo en una textura esponjosa que sorprende a toda la familia.</p>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "paragraph",
-            "text_color": "#FFFFFF",
-            "padding-block-start": 0,
-            "padding-block-end": 0
-          },
-          "blocks": {}
-        },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
-          "settings": {
-            "label": "Explorar catálogo",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "#FFA41C",
-            "custom_button_text": "#FFFFFF",
-            "custom_button_border": "#FFA41C",
-            "link_text_color": "",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "text_YLPk4p",
-        "text_sub_popsy",
-        "button_H9gpTf"
-      ],
-      "name": "t:names.hero",
+    "popsy_home_hero": {
+      "type": "popsy-home-hero",
       "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
-        "media_type_1_mobile": "image",
-        "media_type_2_mobile": "image",
-        "link": "",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "flex-end",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 16,
+        "pill_text": "Estudio Creativo Popsy-3D",
+        "heading": "Arte que cobra vida en 3D",
+        "subheading": "Dibuja sobre papel, aplica calor suave y transforma cada trazo en una textura esponjosa que sorprende a toda la familia.",
+        "primary_label": "Explorar catálogo",
+        "primary_link": "shopify://collections/all",
+        "secondary_label": "Ver magia 2D → 3D",
+        "secondary_link": "#shopify-section-template--popsy_before_after",
+        "proof_text": "4.9/5 · +500 familias felices",
+        "floating_badge": "Efecto puff en segundos",
+        "floating_sub": "Colores seguros y no tóxicos",
         "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 55,
-        "background_color": "#2E1065",
-        "toggle_overlay": true,
-        "overlay_color": "#1E0B3D80",
-        "overlay_style": "gradient",
-        "gradient_direction": "to top",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 88,
-        "padding-block-end": 64
+        "background_color": "#FAF7FF",
+        "accent_color": "#7C3AED",
+        "cta_color": "#FFA41C",
+        "padding-block-start": 48,
+        "padding-block-end": 48
       }
     },
     "popsy_pillars": {
@@ -144,10 +65,55 @@
       ],
       "settings": {
         "section_width": "page-width",
-        "background_color": "#FAF7FF",
+        "background_color": "{{ settings.color_palette.background }}",
         "accent_color": "#7C3AED",
         "padding-block-start": 24,
         "padding-block-end": 24
+      }
+    },
+    "popsy_collections": {
+      "type": "popsy-home-collections",
+      "blocks": {
+        "cat_1": {
+          "type": "category",
+          "settings": {
+            "title": "Sets 3D Puff"
+          }
+        },
+        "cat_2": {
+          "type": "category",
+          "settings": {
+            "title": "Packs para Regalo"
+          }
+        },
+        "cat_3": {
+          "type": "category",
+          "settings": {
+            "title": "Kits Familiares"
+          }
+        },
+        "cat_4": {
+          "type": "category",
+          "settings": {
+            "title": "Novedades"
+          }
+        }
+      },
+      "block_order": [
+        "cat_1",
+        "cat_2",
+        "cat_3",
+        "cat_4"
+      ],
+      "settings": {
+        "heading": "Explora por categoría",
+        "subheading": "Encuentra el set ideal para cada edad y proyecto.",
+        "view_all_label": "Ver catálogo",
+        "view_all_link": "shopify://collections/all",
+        "section_width": "page-width",
+        "accent_color": "#7C3AED",
+        "padding-block-start": 48,
+        "padding-block-end": 48
       }
     },
     "product_list_fa6P9H": {
@@ -186,7 +152,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h2>Favoritos de Popsy-3D</h2>",
+                "text": "<h2>Los más vendidos</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -285,7 +251,7 @@
         "horizontal_alignment": "flex-start",
         "gap": 24,
         "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 48,
+        "padding-block-start": 32,
         "padding-block-end": 48
       }
     },
@@ -443,41 +409,6 @@
         "padding-block-end": 56
       }
     },
-    "popsy_ugc": {
-      "type": "popsy-ugc-videos",
-      "blocks": {
-        "video_1": {
-          "type": "video_card",
-          "settings": {
-            "caption": "Dibuja y aplica calor"
-          }
-        },
-        "video_2": {
-          "type": "video_card",
-          "settings": {
-            "caption": "Textura 3D al instante"
-          }
-        },
-        "video_3": {
-          "type": "video_card",
-          "settings": {
-            "caption": "Diversión sin pantallas"
-          }
-        }
-      },
-      "block_order": [
-        "video_1",
-        "video_2",
-        "video_3"
-      ],
-      "settings": {
-        "heading": "Comunidad Popsy-3D en acción",
-        "subheading": "Mira cómo cobran vida las creaciones reales en casa.",
-        "section_width": "page-width",
-        "padding-block-start": 56,
-        "padding-block-end": 56
-      }
-    },
     "popsy_reviews": {
       "type": "popsy-reviews",
       "blocks": {
@@ -582,13 +513,13 @@
     }
   },
   "order": [
-    "hero_jVaWmY",
+    "popsy_home_hero",
     "popsy_pillars",
+    "popsy_collections",
     "product_list_fa6P9H",
     "popsy_before_after",
     "popsy_use_cases",
     "popsy_story",
-    "popsy_ugc",
     "popsy_reviews",
     "popsy_newsletter"
   ]
