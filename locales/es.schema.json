@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "popsy_bento_brand": "Popsy-3D: Bento Grid de marca",
     "popsy_home_hero": "Popsy-3D: Hero dividido (Inicio)",
     "popsy_home_collections": "Popsy-3D: Grid de categorías",
     "popsy_home_category": "Tarjeta de categoría",
@@ -190,6 +191,7 @@
     "disclosures": "Divulgaciones"
   },
   "settings": {
+    "popsy_dark_card_color": "Color tarjeta oscura",
     "popsy_primary_cta": "Texto botón principal",
     "popsy_secondary_cta": "Texto botón secundario",
     "popsy_secondary_link": "Enlace botón secundario",

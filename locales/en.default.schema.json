@@ -255,6 +255,7 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
+    "popsy_bento_brand": "Popsy-3D: Brand Bento Grid",
     "popsy_home_hero": "Popsy-3D: Home split hero",
     "popsy_home_collections": "Popsy-3D: Category grid",
     "popsy_home_category": "Category card",
@@ -776,6 +777,7 @@
     "below_media": "Below media"
   },
   "settings": {
+    "popsy_dark_card_color": "Dark card color",
     "popsy_primary_cta": "Primary button label",
     "popsy_secondary_cta": "Secondary button label",
     "popsy_secondary_link": "Secondary button link",

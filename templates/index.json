@@ -8,8 +8,8 @@
         "subheading": "Dibuja sobre papel, aplica calor suave y transforma cada trazo en una textura esponjosa que sorprende a toda la familia.",
         "primary_label": "Explorar catálogo",
         "primary_link": "shopify://collections/all",
-        "secondary_label": "Ver magia 2D → 3D",
-        "secondary_link": "#shopify-section-template--popsy_before_after",
+        "secondary_label": "Ver favoritos",
+        "secondary_link": "#shopify-section-template--product_list_fa6P9H",
         "proof_text": "4.9/5 · +500 familias felices",
         "floating_badge": "Efecto puff en segundos",
         "floating_sub": "Colores seguros y no tóxicos",
@@ -19,56 +19,6 @@
         "cta_color": "#FFA41C",
         "padding-block-start": 48,
         "padding-block-end": 48
-      }
-    },
-    "popsy_pillars": {
-      "type": "popsy-pillars",
-      "blocks": {
-        "pillar_1": {
-          "type": "pillar",
-          "settings": {
-            "icon": "sparkles",
-            "title": "Efecto 3D real",
-            "subtitle": "Relieve suave en segundos"
-          }
-        },
-        "pillar_2": {
-          "type": "pillar",
-          "settings": {
-            "icon": "check",
-            "title": "Seguro y no tóxico",
-            "subtitle": "Pensado para toda la familia"
-          }
-        },
-        "pillar_3": {
-          "type": "pillar",
-          "settings": {
-            "icon": "truck",
-            "title": "Envío rastreado",
-            "subtitle": "Seguimiento en cada pedido"
-          }
-        },
-        "pillar_4": {
-          "type": "pillar",
-          "settings": {
-            "icon": "shield",
-            "title": "Garantía 30 días",
-            "subtitle": "Compra con total confianza"
-          }
-        }
-      },
-      "block_order": [
-        "pillar_1",
-        "pillar_2",
-        "pillar_3",
-        "pillar_4"
-      ],
-      "settings": {
-        "section_width": "page-width",
-        "background_color": "{{ settings.color_palette.background }}",
-        "accent_color": "#7C3AED",
-        "padding-block-start": 24,
-        "padding-block-end": 24
       }
     },
     "popsy_collections": {
@@ -255,54 +205,26 @@
         "padding-block-end": 48
       }
     },
-    "popsy_before_after": {
-      "type": "section",
-      "blocks": {
-        "ba_heading": {
-          "type": "text",
-          "settings": {
-            "text": "<h2>De trazo plano a relieve 3D</h2>",
-            "width": "100%",
-            "alignment": "center",
-            "type_preset": "h2",
-            "padding-block-end": 4
-          }
-        },
-        "ba_sub": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Desliza para comparar el dibujo antes y después de aplicar calor.</p>",
-            "width": "100%",
-            "alignment": "center",
-            "type_preset": "paragraph",
-            "padding-block-end": 16
-          }
-        },
-        "ba_slider": {
-          "type": "comparison-slider",
-          "settings": {
-            "slider_style": "horizontal",
-            "image_ratio": "landscape",
-            "show_text": true,
-            "before_text": "Antes (2D)",
-            "after_text": "Después (3D)",
-            "text_corner_radius": 999,
-            "border_radius": 16
-          }
-        }
-      },
-      "block_order": [
-        "ba_heading",
-        "ba_sub",
-        "ba_slider"
-      ],
+    "popsy_bento": {
+      "type": "popsy-bento-brand",
       "settings": {
-        "content_direction": "column",
-        "gap": 8,
+        "main_eyebrow": "Filosofía Popsy-3D",
+        "main_heading": "Creatividad táctil lejos de las pantallas",
+        "main_text": "Herramientas seguras y divertidas para convertir cada dibujo en una experiencia 3D memorable.",
+        "main_cta_label": "Ver colección",
+        "main_cta_link": "shopify://collections/all",
+        "card_1_kicker": "Calidad certificada",
+        "card_1_title": "Tinta segura y no tóxica",
+        "card_1_text": "Fórmula pensada para que niños y adultos creen con total tranquilidad.",
+        "card_2_kicker": "Listo para regalar",
+        "card_2_title": "Empaque de estudio creativo",
+        "card_2_text": "Presentación cuidada con envío rastreado y garantía de 30 días.",
         "section_width": "page-width",
-        "background_color": "#FAF7FF",
-        "padding-block-start": 56,
-        "padding-block-end": 56
+        "accent_color": "#7C3AED",
+        "surface_color": "#F3E8FF",
+        "dark_card_color": "#2E1065",
+        "padding-block-start": 48,
+        "padding-block-end": 48
       }
     },
     "popsy_use_cases": {
@@ -343,117 +265,9 @@
         "heading": "Un estudio de arte 3D en casa",
         "subheading": "Perfecto para regalar, decorar tarjetas o compartir momentos en familia.",
         "section_width": "page-width",
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "#FAF7FF",
         "accent_color": "#7C3AED",
         "padding-block-start": 56,
-        "padding-block-end": 56
-      }
-    },
-    "popsy_story": {
-      "type": "media-with-content",
-      "blocks": {
-        "media": {
-          "type": "_media-without-appearance",
-          "static": true,
-          "settings": {
-            "media_type": "image"
-          }
-        },
-        "content": {
-          "type": "_content-without-appearance",
-          "static": true,
-          "settings": {
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 16
-          },
-          "blocks": {
-            "story_heading": {
-              "type": "text",
-              "settings": {
-                "text": "<h2>Sobre Popsy-3D</h2>",
-                "type_preset": "h2"
-              }
-            },
-            "story_body": {
-              "type": "text",
-              "settings": {
-                "text": "<p>Creemos en juguetes y herramientas creativas que invitan a crear con las manos, compartir en familia y transformar ideas cotidianas en recuerdos inolvidables.</p>",
-                "type_preset": "paragraph"
-              }
-            },
-            "story_cta": {
-              "type": "button",
-              "settings": {
-                "label": "Ver productos",
-                "link": "shopify://collections/all",
-                "style_class": "button"
-              }
-            }
-          },
-          "block_order": [
-            "story_heading",
-            "story_body",
-            "story_cta"
-          ]
-        }
-      },
-      "settings": {
-        "media_position": "left",
-        "media_width": "medium",
-        "media_height": "auto",
-        "section_width": "page-width",
-        "background_color": "#FAF7FF",
-        "padding-block-start": 56,
-        "padding-block-end": 56
-      }
-    },
-    "popsy_reviews": {
-      "type": "popsy-reviews",
-      "blocks": {
-        "review_1": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "verified": true,
-            "title": "El mejor regalo sin pantallas",
-            "quote": "Pasaron toda la tarde creando tarjetas en 3D. Muy fácil de usar y cero desorden.",
-            "author": "Camila R."
-          }
-        },
-        "review_2": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "verified": true,
-            "title": "Efecto 3D real",
-            "quote": "Pensé que era exageración del video, pero al pasar el secador se infla al instante.",
-            "author": "Diego P."
-          }
-        },
-        "review_3": {
-          "type": "review",
-          "settings": {
-            "rating": 5,
-            "verified": true,
-            "title": "Pedí el pack de 2 y fue un acierto",
-            "quote": "Llegó rápido, bien empaquetado y listo para regalar. Volveré a pedir.",
-            "author": "Sofía L."
-          }
-        }
-      },
-      "block_order": [
-        "review_1",
-        "review_2",
-        "review_3"
-      ],
-      "settings": {
-        "heading": "Lo que dicen las familias",
-        "average_score": "4.9 / 5",
-        "review_count_label": "Basado en +500 pedidos verificados",
-        "section_width": "page-width",
-        "card_background": "#F3E8FF",
-        "padding-block-start": 48,
         "padding-block-end": 56
       }
     },
@@ -512,13 +326,10 @@
   },
   "order": [
     "popsy_home_hero",
-    "popsy_pillars",
     "popsy_collections",
     "product_list_fa6P9H",
-    "popsy_before_after",
+    "popsy_bento",
     "popsy_use_cases",
-    "popsy_story",
-    "popsy_reviews",
     "popsy_newsletter"
   ]
 }

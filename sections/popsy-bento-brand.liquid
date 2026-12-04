@@ -1,0 +1,381 @@
+{% comment %}
+  Section contract.
+  Asymmetric Bento Grid editorial showcase for the Popsy-3D brand home page.
+  @example
+  <!-- Added to templates/index.json -->
+{% endcomment %}
+
+{% liquid
+  if section.settings.background_color != blank
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+%}
+
+<div class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"></div>
+<section
+  class="section section--{{ section.settings.section_width }} popsy-bento spacing-style{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
+  style="
+    {% render 'spacing-style', settings: section.settings %}
+    --popsy-bento-accent: {{ section.settings.accent_color }};
+    --popsy-bento-surface: {{ section.settings.surface_color }};
+    --popsy-bento-dark: {{ section.settings.dark_card_color }};
+  "
+>
+  <div class="popsy-bento__grid">
+    <div class="popsy-bento__main">
+      <div class="popsy-bento__main-media">
+        {% if section.settings.main_image != blank %}
+          {{
+            section.settings.main_image
+            | image_url: width: 1400
+            | image_tag:
+              loading: 'lazy',
+              widths: '500, 800, 1200',
+              sizes: '(min-width: 900px) 55vw, 100vw',
+              class: 'popsy-bento__img'
+          }}
+        {% else %}
+          <div class="popsy-bento__placeholder">
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'popsy-bento__placeholder-svg' }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="popsy-bento__main-overlay">
+        {% if section.settings.main_eyebrow != blank %}
+          <span class="popsy-bento__eyebrow">{{ section.settings.main_eyebrow | escape }}</span>
+        {% endif %}
+        {% if section.settings.main_heading != blank %}
+          <h2 class="popsy-bento__heading">{{ section.settings.main_heading | escape }}</h2>
+        {% endif %}
+        {% if section.settings.main_text != blank %}
+          <p class="popsy-bento__text">{{ section.settings.main_text | escape }}</p>
+        {% endif %}
+        {% if section.settings.main_cta_label != blank %}
+          <a
+            href="{{ section.settings.main_cta_link | default: '/collections/all' }}"
+            class="popsy-bento__cta"
+          >
+            {{ section.settings.main_cta_label | escape }} →
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="popsy-bento__side">
+      <div class="popsy-bento__card popsy-bento__card--accent">
+        {% if section.settings.card_1_kicker != blank %}
+          <span class="popsy-bento__kicker">{{ section.settings.card_1_kicker | escape }}</span>
+        {% endif %}
+        {% if section.settings.card_1_title != blank %}
+          <h3 class="popsy-bento__card-title">{{ section.settings.card_1_title | escape }}</h3>
+        {% endif %}
+        {% if section.settings.card_1_text != blank %}
+          <p class="popsy-bento__card-text">{{ section.settings.card_1_text | escape }}</p>
+        {% endif %}
+      </div>
+
+      <div class="popsy-bento__card popsy-bento__card--dark">
+        {% if section.settings.card_2_kicker != blank %}
+          <span class="popsy-bento__kicker popsy-bento__kicker--light">{{ section.settings.card_2_kicker | escape }}</span>
+        {% endif %}
+        {% if section.settings.card_2_title != blank %}
+          <h3 class="popsy-bento__card-title">{{ section.settings.card_2_title | escape }}</h3>
+        {% endif %}
+        {% if section.settings.card_2_text != blank %}
+          <p class="popsy-bento__card-text">{{ section.settings.card_2_text | escape }}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .popsy-bento__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media screen and (min-width: 900px) {
+    .popsy-bento__grid {
+      grid-template-columns: 1.45fr 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  .popsy-bento__main {
+    position: relative;
+    min-height: 24rem;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    background-color: #1e0b3d;
+    color: #ffffff;
+  }
+
+  .popsy-bento__main-media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .popsy-bento__main-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(30 11 61 / 0.1) 0%, rgb(30 11 61 / 0.78) 100%);
+  }
+
+  .popsy-bento__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .popsy-bento__placeholder {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+
+  .popsy-bento__placeholder-svg {
+    width: 50%;
+    height: 50%;
+    opacity: 0.35;
+  }
+
+  .popsy-bento__main-overlay {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    max-width: 34rem;
+  }
+
+  .popsy-bento__eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffa41c;
+  }
+
+  .popsy-bento__heading {
+    margin: 0;
+    font-size: clamp(1.625rem, 2.8vw, 2.375rem);
+    line-height: 1.12;
+    color: #ffffff;
+  }
+
+  .popsy-bento__text {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: rgb(255 255 255 / 0.88);
+  }
+
+  .popsy-bento__cta {
+    margin-top: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #1e0b3d;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .popsy-bento__side {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .popsy-bento__card {
+    border-radius: 1.5rem;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .popsy-bento__card--accent {
+    background-color: var(--popsy-bento-surface, #f3e8ff);
+    color: #1e0b3d;
+  }
+
+  .popsy-bento__card--dark {
+    background-color: var(--popsy-bento-dark, #2e1065);
+    color: #ffffff;
+  }
+
+  .popsy-bento__kicker {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--popsy-bento-accent, #7c3aed);
+  }
+
+  .popsy-bento__kicker--light {
+    color: #ffa41c;
+  }
+
+  .popsy-bento__card-title {
+    margin: 0;
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+
+  .popsy-bento__card-text {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    opacity: 0.85;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.popsy_bento_brand",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "text",
+      "id": "main_eyebrow",
+      "label": "t:settings.popsy_eyebrow",
+      "default": "Filosofía Popsy-3D"
+    },
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "t:settings.heading",
+      "default": "Creatividad táctil lejos de las pantallas"
+    },
+    {
+      "type": "textarea",
+      "id": "main_text",
+      "label": "t:settings.popsy_description",
+      "default": "Herramientas seguras y divertidas para convertir cada dibujo en una experiencia 3D memorable."
+    },
+    {
+      "type": "text",
+      "id": "main_cta_label",
+      "label": "t:settings.popsy_link_text",
+      "default": "Ver colección"
+    },
+    {
+      "type": "url",
+      "id": "main_cta_link",
+      "label": "t:settings.link"
+    },
+    {
+      "type": "text",
+      "id": "card_1_kicker",
+      "label": "t:settings.popsy_badge_text",
+      "default": "Calidad certificada"
+    },
+    {
+      "type": "text",
+      "id": "card_1_title",
+      "label": "t:settings.heading",
+      "default": "Tinta segura y no tóxica"
+    },
+    {
+      "type": "textarea",
+      "id": "card_1_text",
+      "label": "t:settings.popsy_description",
+      "default": "Fórmula pensada para que niños y adultos creen con total tranquilidad."
+    },
+    {
+      "type": "text",
+      "id": "card_2_kicker",
+      "label": "t:settings.popsy_badge_text",
+      "default": "Listo para regalar"
+    },
+    {
+      "type": "text",
+      "id": "card_2_title",
+      "label": "t:settings.heading",
+      "default": "Empaque de estudio creativo"
+    },
+    {
+      "type": "textarea",
+      "id": "card_2_text",
+      "label": "t:settings.popsy_description",
+      "default": "Presentación cuidada con envío rastreado y garantía de 30 días."
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "t:settings.width",
+      "options": [
+        { "value": "page-width", "label": "t:options.page" },
+        { "value": "full-width", "label": "t:options.full" }
+      ],
+      "default": "page-width"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "t:settings.popsy_accent_color",
+      "default": "#7C3AED"
+    },
+    {
+      "type": "color",
+      "id": "surface_color",
+      "label": "t:settings.popsy_card_background",
+      "default": "#F3E8FF"
+    },
+    {
+      "type": "color",
+      "id": "dark_card_color",
+      "label": "t:settings.popsy_dark_card_color",
+      "default": "#2E1065"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom_padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.popsy_bento_brand"
+    }
+  ]
+}
+{% endschema %}
