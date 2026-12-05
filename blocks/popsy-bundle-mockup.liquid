@@ -1,6 +1,5 @@
 {% doc %}
-  3-pack bundle selector that syncs with Shopify product variants (for native cart pricing without external apps),
-  falls back to customizable mockup text when only one variant exists, and swaps the main product photo on selection.
+  Customizable bundle selector container that accepts any number of `_popsy-bundle-pack` child blocks.
 {% enddoc %}
 
 <script
@@ -9,14 +8,7 @@
   fetchpriority="low"
 ></script>
 
-{% liquid
-  assign block_settings = block.settings
-  assign product = closest.product
-  assign use_real_variants = false
-  if product != blank and product.variants.size > 1
-    assign use_real_variants = true
-  endif
-%}
+{% assign block_settings = block.settings %}
 
 <popsy-bundle-mockup
   class="popsy-bundle"
@@ -32,104 +24,7 @@
   {% endif %}
 
   <div class="popsy-bundle__list" role="radiogroup" aria-label="{{ block_settings.heading | escape }}">
-    {% for i in (1..3) %}
-      {% liquid
-        assign enabled_key = 'pack_' | append: i | append: '_enabled'
-        assign title_key = 'pack_' | append: i | append: '_title'
-        assign subtitle_key = 'pack_' | append: i | append: '_subtitle'
-        assign badge_key = 'pack_' | append: i | append: '_badge'
-        assign price_key = 'pack_' | append: i | append: '_price'
-        assign compare_key = 'pack_' | append: i | append: '_compare_price'
-        assign savings_key = 'pack_' | append: i | append: '_savings'
-        assign image_key = 'pack_' | append: i | append: '_image'
-        assign slide_key = 'pack_' | append: i | append: '_slide_index'
-
-        assign is_enabled = block_settings[enabled_key]
-        assign pack_title = block_settings[title_key]
-        assign pack_subtitle = block_settings[subtitle_key]
-        assign pack_badge = block_settings[badge_key]
-        assign pack_price = block_settings[price_key]
-        assign pack_compare = block_settings[compare_key]
-        assign pack_savings = block_settings[savings_key]
-        assign pack_image = block_settings[image_key]
-        assign pack_slide = block_settings[slide_key]
-        assign variant_id = ''
-
-        if use_real_variants
-          assign variant_index = i | minus: 1
-          assign matched_variant = product.variants[variant_index]
-          if matched_variant != blank
-            assign variant_id = matched_variant.id
-            if matched_variant.title != 'Default Title'
-              assign pack_title = matched_variant.title
-            endif
-            assign pack_price = matched_variant.price | money
-            if matched_variant.compare_at_price > matched_variant.price
-              assign pack_compare = matched_variant.compare_at_price | money
-              assign diff_amount = matched_variant.compare_at_price | minus: matched_variant.price | money
-              assign pack_savings = 'Ahorra ' | append: diff_amount
-            else
-              assign pack_compare = ''
-            endif
-            if pack_image == blank and matched_variant.featured_image != blank
-              assign pack_image = matched_variant.featured_image
-            endif
-          endif
-        endif
-
-        assign is_default = false
-        assign default_pack_num = block_settings.default_pack | plus: 0
-        if default_pack_num == i
-          assign is_default = true
-        endif
-      %}
-
-      {% if is_enabled %}
-        <label
-          class="popsy-bundle__card{% if is_default %} is-selected{% endif %}"
-          data-slide-index="{{ pack_slide }}"
-          data-price-text="{{ pack_price | escape }}"
-          data-compare-text="{{ pack_compare | escape }}"
-          {% if pack_image != blank %}
-            data-image-src="{{ pack_image | image_url: width: 1200 }}"
-          {% endif %}
-        >
-          {% if pack_badge != blank %}
-            <span class="popsy-bundle__badge">{{ pack_badge | escape }}</span>
-          {% endif %}
-
-          <span class="popsy-bundle__left">
-            <input
-              type="radio"
-              name="popsy_bundle_{{ block.id }}"
-              value="{{ i }}"
-              data-variant-id="{{ variant_id }}"
-              data-quantity="{{ i }}"
-              class="popsy-bundle__radio"
-              {% if is_default %}checked{% endif %}
-            >
-            <span class="popsy-bundle__info">
-              <strong class="popsy-bundle__title">{{ pack_title | escape }}</strong>
-              {% if pack_subtitle != blank %}
-                <span class="popsy-bundle__subtitle">{{ pack_subtitle | escape }}</span>
-              {% endif %}
-            </span>
-          </span>
-
-          <span class="popsy-bundle__right">
-            {% if pack_price != blank %}
-              <strong class="popsy-bundle__price">{{ pack_price | escape }}</strong>
-            {% endif %}
-            {% if pack_compare != blank %}
-              <s class="popsy-bundle__compare">{{ pack_compare | escape }}</s>
-            {% endif %}
-            {% if pack_savings != blank %}
-              <span class="popsy-bundle__savings">{{ pack_savings | escape }}</span>
-            {% endif %}
-          </span>
-        </label>
-      {% endif %}
-    {% endfor %}
+    {% content_for 'blocks' %}
   </div>
 </popsy-bundle-mockup>
 
@@ -252,23 +147,17 @@
 {
   "name": "t:names.popsy_bundle_mockup",
   "tag": null,
+  "blocks": [
+    {
+      "type": "_popsy-bundle-pack"
+    }
+  ],
   "settings": [
     {
       "type": "text",
       "id": "heading",
       "label": "t:settings.heading",
       "default": "Elige tu paquete"
-    },
-    {
-      "type": "select",
-      "id": "default_pack",
-      "label": "t:settings.popsy_default_pack",
-      "options": [
-        { "value": "1", "label": "Pack 1" },
-        { "value": "2", "label": "Pack 2" },
-        { "value": "3", "label": "Pack 3" }
-      ],
-      "default": "1"
     },
     {
       "type": "color",
@@ -287,190 +176,55 @@
       "id": "savings_color",
       "label": "t:settings.popsy_savings_color",
       "default": "#136F4A"
-    },
-    {
-      "type": "header",
-      "content": "Pack 1"
-    },
-    {
-      "type": "checkbox",
-      "id": "pack_1_enabled",
-      "label": "t:settings.popsy_pack_enabled",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "pack_1_title",
-      "label": "t:settings.heading",
-      "default": "Pack 6 Rotuladores 3D"
-    },
-    {
-      "type": "text",
-      "id": "pack_1_subtitle",
-      "label": "t:settings.popsy_subheading",
-      "default": "Ideal para empezar a crear"
-    },
-    {
-      "type": "text",
-      "id": "pack_1_badge",
-      "label": "t:settings.popsy_badge_text"
-    },
-    {
-      "type": "text",
-      "id": "pack_1_price",
-      "label": "t:settings.popsy_price",
-      "default": "S/ 115.00"
-    },
-    {
-      "type": "text",
-      "id": "pack_1_compare_price",
-      "label": "t:settings.popsy_compare_price",
-      "default": "S/ 229.00"
-    },
-    {
-      "type": "text",
-      "id": "pack_1_savings",
-      "label": "t:settings.popsy_savings",
-      "default": "Ahorra S/ 114.00"
-    },
-    {
-      "type": "image_picker",
-      "id": "pack_1_image",
-      "label": "t:settings.image"
-    },
-    {
-      "type": "range",
-      "id": "pack_1_slide_index",
-      "label": "t:settings.popsy_slide_index",
-      "min": 1,
-      "max": 10,
-      "step": 1,
-      "default": 1
-    },
-    {
-      "type": "header",
-      "content": "Pack 2"
-    },
-    {
-      "type": "checkbox",
-      "id": "pack_2_enabled",
-      "label": "t:settings.popsy_pack_enabled",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "pack_2_title",
-      "label": "t:settings.heading",
-      "default": "Pack 12 Rotuladores 3D"
-    },
-    {
-      "type": "text",
-      "id": "pack_2_subtitle",
-      "label": "t:settings.popsy_subheading",
-      "default": "Uno para regalar, uno para ti"
-    },
-    {
-      "type": "text",
-      "id": "pack_2_badge",
-      "label": "t:settings.popsy_badge_text",
-      "default": "Más popular"
-    },
-    {
-      "type": "text",
-      "id": "pack_2_price",
-      "label": "t:settings.popsy_price",
-      "default": "S/ 190.00"
-    },
-    {
-      "type": "text",
-      "id": "pack_2_compare_price",
-      "label": "t:settings.popsy_compare_price",
-      "default": "S/ 458.00"
-    },
-    {
-      "type": "text",
-      "id": "pack_2_savings",
-      "label": "t:settings.popsy_savings",
-      "default": "Ahorra S/ 268.00"
-    },
-    {
-      "type": "image_picker",
-      "id": "pack_2_image",
-      "label": "t:settings.image"
-    },
-    {
-      "type": "range",
-      "id": "pack_2_slide_index",
-      "label": "t:settings.popsy_slide_index",
-      "min": 1,
-      "max": 10,
-      "step": 1,
-      "default": 2
-    },
-    {
-      "type": "header",
-      "content": "Pack 3"
-    },
-    {
-      "type": "checkbox",
-      "id": "pack_3_enabled",
-      "label": "t:settings.popsy_pack_enabled",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "pack_3_title",
-      "label": "t:settings.heading",
-      "default": "Pack 24 Rotuladores 3D"
-    },
-    {
-      "type": "text",
-      "id": "pack_3_subtitle",
-      "label": "t:settings.popsy_subheading",
-      "default": "Ideal para familia o fiestas"
-    },
-    {
-      "type": "text",
-      "id": "pack_3_badge",
-      "label": "t:settings.popsy_badge_text",
-      "default": "Mejor valor"
-    },
-    {
-      "type": "text",
-      "id": "pack_3_price",
-      "label": "t:settings.popsy_price",
-      "default": "S/ 248.00"
-    },
-    {
-      "type": "text",
-      "id": "pack_3_compare_price",
-      "label": "t:settings.popsy_compare_price",
-      "default": "S/ 687.00"
-    },
-    {
-      "type": "text",
-      "id": "pack_3_savings",
-      "label": "t:settings.popsy_savings",
-      "default": "Ahorra S/ 439.00"
-    },
-    {
-      "type": "image_picker",
-      "id": "pack_3_image",
-      "label": "t:settings.image"
-    },
-    {
-      "type": "range",
-      "id": "pack_3_slide_index",
-      "label": "t:settings.popsy_slide_index",
-      "min": 1,
-      "max": 10,
-      "step": 1,
-      "default": 3
     }
   ],
   "presets": [
     {
-      "name": "t:names.popsy_bundle_mockup"
+      "name": "t:names.popsy_bundle_mockup",
+      "blocks": [
+        {
+          "type": "_popsy-bundle-pack",
+          "settings": {
+            "selected_by_default": true,
+            "title": "Pack 6 Rotuladores 3D",
+            "subtitle": "Ideal para empezar a crear",
+            "price": "24.95€",
+            "compare_price": "33.95€",
+            "savings": "Ahorra 9.00€",
+            "variant_position": 1,
+            "quantity": 1,
+            "slide_index": 1
+          }
+        },
+        {
+          "type": "_popsy-bundle-pack",
+          "settings": {
+            "title": "Pack 12 Rotuladores 3D",
+            "subtitle": "Uno para regalar, uno para ti",
+            "badge": "Más popular",
+            "price": "29.95€",
+            "compare_price": "39.95€",
+            "savings": "Ahorra 10.00€",
+            "variant_position": 2,
+            "quantity": 1,
+            "slide_index": 2
+          }
+        },
+        {
+          "type": "_popsy-bundle-pack",
+          "settings": {
+            "title": "Pack 24 Rotuladores 3D",
+            "subtitle": "Ideal para familia o fiestas",
+            "badge": "Mejor valor",
+            "price": "49.95€",
+            "compare_price": "66.95€",
+            "savings": "Ahorra 17.00€",
+            "variant_position": 3,
+            "quantity": 1,
+            "slide_index": 3
+          }
+        }
+      ]
     }
   ]
 }

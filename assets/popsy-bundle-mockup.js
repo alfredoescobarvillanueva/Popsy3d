@@ -1,9 +1,9 @@
 /**
- * Reusable 3-pack bundle selector for Popsy-3D.
- * - Highlights the active pack card
- * - Syncs variant ID or quantity with Shopify's native product form
- * - Updates the main product price, sticky bar price, and CTA button label
- * - Swaps the main product gallery photo on selection
+ * Customizable multi-pack bundle selector for Popsy-3D.
+ * - Supports any number of `_popsy-bundle-pack` blocks
+ * - Syncs variant ID, quantity, and `properties[Paquete]` to Shopify's cart form
+ * - Updates main product price, sticky bar price, and CTA button label
+ * - Swaps main product gallery photo on selection
  */
 class PopsyBundleMockup extends HTMLElement {
   #abortController = null;
@@ -12,7 +12,15 @@ class PopsyBundleMockup extends HTMLElement {
     this.#abortController = new AbortController();
     const { signal } = this.#abortController;
 
-    const checked = this.querySelector('input[type="radio"]:checked');
+    let checked = this.querySelector('input[type="radio"]:checked');
+    if (!(checked instanceof HTMLInputElement)) {
+      const first = this.querySelector('input[type="radio"]');
+      if (first instanceof HTMLInputElement) {
+        first.checked = true;
+        checked = first;
+      }
+    }
+
     if (checked instanceof HTMLInputElement) {
       this.#syncAll(checked, false);
     }
@@ -45,19 +53,32 @@ class PopsyBundleMockup extends HTMLElement {
     const section = this.closest('.shopify-section') || document;
     const variantId = input.dataset.variantId;
     const quantity = input.dataset.quantity || '1';
+    const packTitle = input.dataset.packTitle || card.dataset.packTitle || '';
     const priceText = card.dataset.priceText || '';
     const compareText = card.dataset.compareText || '';
 
-    // 1. Sync variant ID and quantity to Shopify product form & sticky bar
+    // 1. Sync variant ID, quantity, and line-item property `Paquete` to Shopify product form
     const form = section.querySelector('product-form-component form[data-type="add-to-cart-form"]');
     if (form) {
       const variantInput = form.querySelector('input[name="id"]');
       if (variantInput instanceof HTMLInputElement && variantId) {
         variantInput.value = variantId;
       }
+
       const qtyInput = form.querySelector('input[name="quantity"]');
       if (qtyInput instanceof HTMLInputElement) {
         qtyInput.value = variantId ? '1' : quantity;
+      }
+
+      if (packTitle) {
+        let propInput = form.querySelector('input[name="properties[Paquete]"]');
+        if (!(propInput instanceof HTMLInputElement)) {
+          propInput = document.createElement('input');
+          propInput.type = 'hidden';
+          propInput.name = 'properties[Paquete]';
+          form.appendChild(propInput);
+        }
+        propInput.value = packTitle;
       }
     }
 

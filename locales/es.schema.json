@@ -9,7 +9,8 @@
  */
 {
   "names": {
-    "popsy_bundle_mockup": "Popsy-3D: Paquetes maquetados (3 packs)",
+    "popsy_bundle_mockup": "Popsy-3D: Selector de paquetes",
+    "popsy_bundle_pack": "Paquete",
     "popsy_bento_brand": "Popsy-3D: Bento Grid de marca",
     "popsy_home_hero": "Popsy-3D: Hero dividido (Inicio)",
     "popsy_home_collections": "Popsy-3D: Grid de categorías",
@@ -192,6 +193,9 @@
     "disclosures": "Divulgaciones"
   },
   "settings": {
+    "popsy_selected_default": "Seleccionado por defecto",
+    "popsy_variant_position": "Posición de variante del producto (1 = primera)",
+    "popsy_pack_quantity": "Cantidad (si no usa variantes)",
     "popsy_custom_button_label": "Texto personalizado del botón",
     "popsy_default_pack": "Paquete seleccionado por defecto",
     "popsy_badge_color": "Color de insignia",

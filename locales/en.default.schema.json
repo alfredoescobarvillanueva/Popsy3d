@@ -255,7 +255,8 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
-    "popsy_bundle_mockup": "Popsy-3D: 3-Pack Bundle Mockup",
+    "popsy_bundle_mockup": "Popsy-3D: Customizable Bundle Selector",
+    "popsy_bundle_pack": "Pack",
     "popsy_bento_brand": "Popsy-3D: Brand Bento Grid",
     "popsy_home_hero": "Popsy-3D: Home split hero",
     "popsy_home_collections": "Popsy-3D: Category grid",
@@ -778,6 +779,9 @@
     "below_media": "Below media"
   },
   "settings": {
+    "popsy_selected_default": "Selected by default",
+    "popsy_variant_position": "Product variant position (1 = first variant)",
+    "popsy_pack_quantity": "Quantity (if no variants)",
     "popsy_custom_button_label": "Custom button text",
     "popsy_default_pack": "Default selected pack",
     "popsy_badge_color": "Badge color",

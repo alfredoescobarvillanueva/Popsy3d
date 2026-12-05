@@ -1,0 +1,175 @@
+{% doc %}
+  Individual pack card block rendered inside `popsy-bundle-mockup`.
+  Allows merchants to add, reorder, and customize any number of packs in the Theme Editor.
+{% enddoc %}
+
+{% liquid
+  assign block_settings = block.settings
+  assign product = closest.product
+  assign use_real_variants = false
+  if product != blank and product.variants.size > 1
+    assign use_real_variants = true
+  endif
+
+  assign pack_title = block_settings.title
+  assign pack_subtitle = block_settings.subtitle
+  assign pack_badge = block_settings.badge
+  assign pack_price = block_settings.price
+  assign pack_compare = block_settings.compare_price
+  assign pack_savings = block_settings.savings
+  assign pack_image = block_settings.image
+  assign pack_slide = block_settings.slide_index
+  assign pack_qty = block_settings.quantity | default: 1
+  assign variant_id = ''
+
+  if use_real_variants
+    assign variant_index = block_settings.variant_position | default: 1 | minus: 1
+    assign matched_variant = product.variants[variant_index]
+    if matched_variant != blank
+      assign variant_id = matched_variant.id
+      if pack_title == blank and matched_variant.title != 'Default Title'
+        assign pack_title = matched_variant.title
+      endif
+      assign pack_price = matched_variant.price | money
+      if matched_variant.compare_at_price > matched_variant.price
+        assign pack_compare = matched_variant.compare_at_price | money
+        assign diff_amount = matched_variant.compare_at_price | minus: matched_variant.price | money
+        assign pack_savings = 'Ahorra ' | append: diff_amount
+      else
+        assign pack_compare = ''
+      endif
+      if pack_image == blank and matched_variant.featured_image != blank
+        assign pack_image = matched_variant.featured_image
+      endif
+    endif
+  endif
+%}
+
+<label
+  class="popsy-bundle__card{% if block_settings.selected_by_default %} is-selected{% endif %}"
+  data-slide-index="{{ pack_slide }}"
+  data-price-text="{{ pack_price | escape }}"
+  data-compare-text="{{ pack_compare | escape }}"
+  data-pack-title="{{ pack_title | escape }}"
+  {% if pack_image != blank %}
+    data-image-src="{{ pack_image | image_url: width: 1200 }}"
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  {% if pack_badge != blank %}
+    <span class="popsy-bundle__badge">{{ pack_badge | escape }}</span>
+  {% endif %}
+
+  <span class="popsy-bundle__left">
+    <input
+      type="radio"
+      name="popsy_bundle_{{ section.id }}"
+      value="{{ block.id }}"
+      data-variant-id="{{ variant_id }}"
+      data-quantity="{{ pack_qty }}"
+      data-pack-title="{{ pack_title | escape }}"
+      class="popsy-bundle__radio"
+      {% if block_settings.selected_by_default %}checked{% endif %}
+    >
+    <span class="popsy-bundle__info">
+      <strong class="popsy-bundle__title">{{ pack_title | escape }}</strong>
+      {% if pack_subtitle != blank %}
+        <span class="popsy-bundle__subtitle">{{ pack_subtitle | escape }}</span>
+      {% endif %}
+    </span>
+  </span>
+
+  <span class="popsy-bundle__right">
+    {% if pack_price != blank %}
+      <strong class="popsy-bundle__price">{{ pack_price | escape }}</strong>
+    {% endif %}
+    {% if pack_compare != blank %}
+      <s class="popsy-bundle__compare">{{ pack_compare | escape }}</s>
+    {% endif %}
+    {% if pack_savings != blank %}
+      <span class="popsy-bundle__savings">{{ pack_savings | escape }}</span>
+    {% endif %}
+  </span>
+</label>
+
+{% schema %}
+{
+  "name": "t:names.popsy_bundle_pack",
+  "tag": null,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "selected_by_default",
+      "label": "t:settings.popsy_selected_default",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:settings.heading",
+      "default": "Pack 6 Rotuladores 3D"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "t:settings.popsy_subheading",
+      "default": "Ideal para empezar a crear"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "t:settings.popsy_badge_text"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "t:settings.popsy_price",
+      "default": "24.95€"
+    },
+    {
+      "type": "text",
+      "id": "compare_price",
+      "label": "t:settings.popsy_compare_price",
+      "default": "33.95€"
+    },
+    {
+      "type": "text",
+      "id": "savings",
+      "label": "t:settings.popsy_savings",
+      "default": "Ahorra 9.00€"
+    },
+    {
+      "type": "range",
+      "id": "variant_position",
+      "label": "t:settings.popsy_variant_position",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "quantity",
+      "label": "t:settings.popsy_pack_quantity",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:settings.image"
+    },
+    {
+      "type": "range",
+      "id": "slide_index",
+      "label": "t:settings.popsy_slide_index",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 1
+    }
+  ]
+}
+{% endschema %}
